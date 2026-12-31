@@ -711,6 +711,34 @@
   .mo-longf { margin-top: 10px; }
   .sheet-foot.one { grid-template-columns: 1fr; }
 
+  /* ---------- 공실 홍보 ---------- */
+  .ab.vacant { background: var(--green-bg); color: var(--green); }
+  .u-actions.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+  .u-actions.four .btn { padding: 0 6px; font-size: 14.5px; }
+  .promo-btn.vacant { background: var(--green-bg); color: var(--green); font-weight: 800; }
+  .promo-sec-t { display: block; margin: 0 2px 6px; font-size: 14px; font-weight: 800; }
+  .promo-auto { background: var(--fill); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .promo-auto-it { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .promo-auto-k { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .promo-auto-v { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+  .promo-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .promo-opt { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 10px; border-radius: 12px; background: var(--fill); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .promo-opt input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; accent-color: var(--key); }
+  .promo-opt:has(input:checked) { background: var(--green-bg); color: var(--green); }
+  .promo-ph-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  .promo-ph { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .promo-ph-btn { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--fill); aspect-ratio: 4 / 3; transition: transform .15s ease-out; }
+  .promo-ph-btn img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .promo-ph-btn:active { transform: scale(.97); }
+  .promo-ph-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .promo-ph-acts .btn { min-width: 0; padding: 0 4px; font-size: 13.5px; }
+  .promo-ph-save { text-decoration: none; }
+  .promo-tabs { margin-top: 0; }
+  .promo-out { margin-top: 10px; white-space: pre-wrap; background: var(--fill); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.55; min-height: 110px; }
+  .promo-share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .promo-share .btn { min-width: 0; }
+  .promo-note { margin: 2px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+
   .dialog { width: 100%; max-width: 360px; background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
   .dialog h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
   .dialog p { margin: 0; font-size: 15px; color: var(--quiet); line-height: 1.5; }
@@ -797,7 +825,7 @@
         <button type="button" class="btn key" id="unit-empty-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>호실 추가</button>
       </section>
 
-      <p class="foot-note" id="unit-hint">호수 옆 배지를 누르면 <b>미확인 → 선불 → 후불</b> 순서로 바뀌어요. 만기 배지를 누르면 <b>재계약 준비</b>가 열려요.</p>
+      <p class="foot-note" id="unit-hint">호수 옆 배지를 누르면 <b>미확인 → 선불 → 후불</b> 순서로 바뀌어요. 만기 배지를 누르면 <b>재계약 준비</b>가 열려요. 세입자 이름·연락처가 비어 있는 호실은 <b>공실</b>로 표시되고, <b>공실 홍보</b>로 부동산·직거래용 매물 문구를 만들 수 있어요.</p>
     </section>
 
     <!-- 2. 월세 수납 -->
@@ -1598,6 +1626,81 @@
   </div>
 </div>
 
+<!-- 공실 홍보 -->
+<div class="ovl" id="promo-modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
+    <div class="sheet-head">
+      <h2 id="promo-modal-title">공실 홍보</h2>
+      <button type="button" class="iconbtn" id="promo-modal-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="form">
+      <p class="ph-msg" id="promo-msg" role="alert" hidden></p>
+      <section aria-label="호실 정보 자동 표시">
+        <span class="promo-sec-t">호실 정보 <span class="fl-s">호실 카드 값이 그대로 들어가요</span></span>
+        <div class="promo-auto" id="promo-auto"></div>
+      </section>
+      <div class="fld-row">
+        <label class="fld">
+          <span class="fl">평수·면적</span>
+          <input id="promo-area" type="text" maxlength="20" placeholder="예: 전용 8평" autocomplete="off">
+        </label>
+        <label class="fld">
+          <span class="fl">구조</span>
+          <input id="promo-structure" type="text" maxlength="20" placeholder="예: 원룸, 투룸, 상가" autocomplete="off">
+        </label>
+      </div>
+      <label class="fld">
+        <span class="fl">입주 가능일 <span class="fl-s">‘즉시 입주’를 고르면 그대로 적혀요</span></span>
+        <input id="promo-movein" type="date">
+      </label>
+      <div class="fld">
+        <span class="fl">옵션 <span class="fl-s">있는 것만 눌러 주세요</span></span>
+        <div class="promo-opts" id="promo-opts">
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-ac" data-promo-opt="ac"><span>에어컨</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-washer" data-promo-opt="washer"><span>세탁기</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-fridge" data-promo-opt="fridge"><span>냉장고</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-cook" data-promo-opt="cook"><span>인덕션/가스레인지</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-parking" data-promo-opt="parking"><span>주차 가능</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-elevator" data-promo-opt="elevator"><span>엘리베이터</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-pet" data-promo-opt="pet"><span>반려동물 가능</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-short" data-promo-opt="short"><span>단기 가능</span></label>
+          <label class="promo-opt"><input type="checkbox" id="promo-opt-immediate" data-promo-opt="immediate"><span>즉시 입주</span></label>
+        </div>
+      </div>
+      <label class="fld">
+        <span class="fl">한 줄 특징</span>
+        <input id="promo-memo" type="text" maxlength="60" placeholder="예: 채광 좋고 조용한 방" autocomplete="off">
+      </label>
+      <div class="fld">
+        <span class="fl">방 사진 <span class="fl-s" id="promo-photo-count">0/5장</span></span>
+        <div class="ph-attach">
+          <label class="btn ghost ph-pick" for="promo-photo"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>사진 고르기</label>
+          <input type="file" id="promo-photo" class="ph-file" accept="image/*" multiple>
+        </div>
+        <p class="fhint">여러 장을 한 번에 고를 수 있어요. 최대 5장까지 넣는 걸 권해요. (긴 쪽 800px·JPEG로 자동으로 줄여 저장해요)</p>
+        <div class="promo-ph-grid" id="promo-photo-list"></div>
+      </div>
+      <div class="fld">
+        <span class="fl">홍보 문구 <span class="fl-s">위 정보를 바꾸면 바로 다시 써 드려요</span></span>
+        <div class="seg seg2 promo-tabs" role="group" aria-label="홍보 문구 종류">
+          <button type="button" class="segbtn" id="promo-tab-agent" aria-pressed="true">부동산 전달용</button>
+          <button type="button" class="segbtn" id="promo-tab-danggeun" aria-pressed="false">당근·블로그용</button>
+        </div>
+        <div class="promo-out" id="promo-text"></div>
+        <div class="promo-share">
+          <button type="button" class="btn key" id="promo-copy">문구 복사</button>
+          <a class="btn ghost" id="promo-sms">중개사 문자</a>
+        </div>
+        <p class="fhint" id="promo-sms-hint"></p>
+      </div>
+      <p class="promo-note">사진을 저장해 부동산 중개사님이나 직거래 글에 함께 올려 주세요.</p>
+      <div class="sheet-foot one">
+        <button type="button" class="btn ghost" id="promo-close">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 확인 -->
 <div class="ovl center" id="confirm-modal" hidden>
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
@@ -1731,7 +1834,10 @@
   var editingVendorId = null;
   var vendors = [];
   var expPhotoPending = null;
-  var photoViewId = null;
+  var photoView = null;
+  var promoUnitId = null;
+  var promoData = null;
+  var promoTab = 'agent';
   var toastTimer = null;
   var stManual = false;
   var bfeeKind = 'house';
@@ -1783,6 +1889,18 @@
   ];
   var PHOTO_MAX_SIDE = 800;
   var PHOTO_QUALITY = 0.6;
+  var PROMO_MAX_PHOTOS = 5;
+  var PROMO_OPTS = [
+    { id: 'ac', label: '에어컨' },
+    { id: 'washer', label: '세탁기' },
+    { id: 'fridge', label: '냉장고' },
+    { id: 'cook', label: '인덕션/가스레인지' },
+    { id: 'parking', label: '주차 가능' },
+    { id: 'elevator', label: '엘리베이터' },
+    { id: 'pet', label: '반려동물 가능' },
+    { id: 'short', label: '단기 가능' },
+    { id: 'immediate', label: '즉시 입주' }
+  ];
   function normHugOrg(v) {
     var s = String(v == null ? '' : v).trim();
     if (!s) return '';
@@ -2045,7 +2163,7 @@
   function hideErr(id) { var el = $(id); el.hidden = true; el.textContent = ''; }
 
   /* ---------------- 모달 열고 닫기 ---------------- */
-  var OVLS = ['unit-modal', 'exp-modal', 'inc-modal', 'rc-modal', 'bld-modal', 'mo-modal', 'vendor-modal', 'photo-modal', 'confirm-modal'];
+  var OVLS = ['unit-modal', 'exp-modal', 'inc-modal', 'rc-modal', 'bld-modal', 'mo-modal', 'vendor-modal', 'promo-modal', 'photo-modal', 'confirm-modal'];
   function refreshBodyLock() {
     var any = false;
     for (var i = 0; i < OVLS.length; i++) { if (!$ (OVLS[i]).hidden) any = true; }
@@ -2195,6 +2313,7 @@
   }
   function unitBadges(u) {
     var out = [];
+    if (isVacantUnit(u)) out.push(h('span', { class: 'ab vacant', text: '공실', title: '세입자 이름·연락처가 비어 있는 호실이에요' }));
     if (u.kind === 'shop') {
       out.push(h('span', { class: 'ab shop', text: '상가 · ' + (u.vat === 'inc' ? '부가세 포함' : '부가세 별도') }));
     } else if (u.reg) {
@@ -2309,10 +2428,12 @@
     }
     var meta = metaKids.length ? h('div', { class: 'u-meta' }, metaKids) : null;
     var memo = u.memo ? h('p', { class: 'u-memo', text: u.memo }) : null;
-    var acts1 = h('div', { class: 'u-actions three' }, [
+    var vac = isVacantUnit(u);
+    var acts1 = h('div', { class: 'u-actions four' }, [
       h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'inc', 'data-id': u.id }, ['증액 계산']),
       h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'rc', 'data-id': u.id }, ['재계약 준비']),
-      h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'mo', 'data-id': u.id }, ['퇴거 정산'])
+      h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'mo', 'data-id': u.id }, ['퇴거 정산']),
+      h('button', { type: 'button', class: 'btn ghost sm promo-btn' + (vac ? ' vacant' : ''), 'data-act': 'promo', 'data-id': u.id, 'aria-label': u.name + (vac ? ' 공실' : '') + ' 홍보 문구 만들기' }, ['공실 홍보'])
     ]);
     var acts2 = h('div', { class: 'u-actions sub' }, [
       h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'edit', 'data-id': u.id }, [icon('pencil'), '수정']),
@@ -3067,6 +3188,7 @@
       sDel('inc:' + id);
       sDel('util:people:' + id);
       sDel(depKey(id));
+      sDel(promoKey(id));
       delete util.people[id];
       units = units.filter(function (x) { return x.id !== id; });
       toast(u.name + ' 호실을 삭제했어요');
@@ -4031,7 +4153,7 @@
     var e = findExp(expId);
     var url = sGet(photoKey(expId));
     if (!e || !url) { toast('사진이 없어요'); return; }
-    photoViewId = expId;
+    photoView = { kind: 'exp', id: expId };
     $('photo-modal-title').textContent = e.text || '경비 사진';
     $('photo-modal-sub').textContent = (fmtDot(e.date) || '날짜 없음') + ' · ' + catLabel(e.cat) + ' · ' + won(e.amount) + (e.unit ? ' · ' + e.unit : '');
     $('photo-modal-img').src = url;
@@ -4039,16 +4161,18 @@
     openOvl($('photo-modal'));
   }
   function closePhotoModal() {
-    photoViewId = null;
+    photoView = null;
     closeOvl($('photo-modal'));
   }
   function askDeletePhoto() {
-    var id = photoViewId;
+    if (!photoView) return;
+    if (photoView.kind === 'promo') { askDeletePromoPhoto(photoView.index, true); return; }
+    var id = photoView.id;
     var e = id ? findExp(id) : null;
     if (!e) return;
     openConfirm('사진을 삭제할까요?', '"' + (e.text || '경비') + '"에 붙인 사진을 지워요. 되돌릴 수 없어요.', '삭제', function () {
       sDel(photoKey(id));
-      photoViewId = null;
+      photoView = null;
       closeOvl($('photo-modal'));
       toast('경비 사진을 삭제했어요');
       renderExpenses();
@@ -4216,6 +4340,334 @@
       toast('경비 항목을 삭제했어요');
       renderExpenses();
       renderTax();
+    });
+  }
+
+  /* ---------------- 공실 홍보 ---------------- */
+  function promoKey(unitId) { return 'promo:' + unitId; }
+  function isVacantUnit(u) { return !!u && !(u.tenantName || u.tenantPhone); }
+  function emptyPromo() { return { area: '', structure: '', moveIn: '', opts: {}, memo: '', photos: [] }; }
+  function isRealISO(s) {
+    if (!isISO(s)) return false;
+    var p = s.split('-');
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+  function normPromo(raw) {
+    var out = emptyPromo();
+    if (!raw || typeof raw !== 'object') return out;
+    out.area = cleanText(raw.area, 20);
+    out.structure = cleanText(raw.structure, 20);
+    out.moveIn = isRealISO(raw.moveIn) ? raw.moveIn : '';
+    if (raw.opts && typeof raw.opts === 'object') {
+      for (var i = 0; i < PROMO_OPTS.length; i++) {
+        if (raw.opts[PROMO_OPTS[i].id] === true) out.opts[PROMO_OPTS[i].id] = true;
+      }
+    }
+    out.memo = cleanText(raw.memo, 60);
+    if (Array.isArray(raw.photos)) {
+      for (var j = 0; j < raw.photos.length && out.photos.length < PROMO_MAX_PHOTOS; j++) {
+        var p = raw.photos[j];
+        if (typeof p === 'string' && p.indexOf('data:image/') === 0) out.photos.push(p);
+      }
+    }
+    return out;
+  }
+  function clonePromo(p) {
+    var c = emptyPromo();
+    c.area = p.area;
+    c.structure = p.structure;
+    c.moveIn = p.moveIn;
+    c.memo = p.memo;
+    for (var i = 0; i < PROMO_OPTS.length; i++) { if (p.opts[PROMO_OPTS[i].id]) c.opts[PROMO_OPTS[i].id] = true; }
+    c.photos = p.photos.slice();
+    return c;
+  }
+  function loadPromo(unitId) { return normPromo(parseJSON(sGet(promoKey(unitId)))); }
+  function sSetJSON(key, obj) {
+    if (!ls) return 'fail';
+    try { ls.setItem(key, JSON.stringify(obj)); return 'ok'; }
+    catch (e) { return isQuotaError(e) ? 'quota' : 'fail'; }
+  }
+  function savePromo(obj) { return sSetJSON(promoKey(promoUnitId), obj); }
+  function promoQuotaMsg() { return '사진 저장 공간이 가득 찼어요. 사진을 몇 장 지우고 다시 저장해 주세요.'; }
+  function promoFailMsg() { return '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
+  function setPromoMsg(msg, isErr) {
+    var el = $('promo-msg');
+    if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'ph-msg'; return; }
+    el.textContent = msg;
+    el.className = 'ph-msg' + (isErr ? ' err' : '');
+    el.hidden = false;
+  }
+  function promoMoneyText(n) { return toAmount(n) > 0 ? won(n) : '협의'; }
+  function promoPtText(pt) { return pt === 'pre' ? '선불' : (pt === 'post' ? '후불' : '협의'); }
+  function promoDateKo(iso) {
+    if (!isISO(iso)) return '';
+    var p = iso.split('-');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+  function promoAutoRows(u) {
+    var rows = [
+      ['호실', u.name],
+      ['유형', kindLabel(u.kind)],
+      ['보증금', promoMoneyText(u.deposit)],
+      ['월세', promoMoneyText(u.rent)],
+      ['관리비', promoMoneyText(u.fee)],
+      ['월세 납부', promoPtText(u.pt)]
+    ];
+    if (u.kind === 'shop') rows.push(['부가세', u.vat === 'inc' ? '포함' : '별도']);
+    return rows;
+  }
+  function renderPromoAuto(u) {
+    var box = $('promo-auto');
+    clear(box);
+    var rows = promoAutoRows(u);
+    for (var i = 0; i < rows.length; i++) {
+      box.appendChild(h('div', { class: 'promo-auto-it' }, [
+        h('span', { class: 'promo-auto-k', text: rows[i][0] }),
+        h('span', { class: 'promo-auto-v', text: rows[i][1] })
+      ]));
+    }
+  }
+  function promoOptLabels() {
+    var out = [];
+    if (!promoData) return out;
+    for (var i = 0; i < PROMO_OPTS.length; i++) {
+      if (promoData.opts[PROMO_OPTS[i].id]) out.push(PROMO_OPTS[i].label);
+    }
+    return out;
+  }
+  function promoMoveInText() {
+    if (promoData && promoData.opts.immediate) return '즉시 입주 가능';
+    if (promoData && isISO(promoData.moveIn)) return promoDateKo(promoData.moveIn);
+    return '협의';
+  }
+  function promoTypeTag(u) {
+    var kind = kindLabel(u.kind);
+    var st = (promoData && promoData.structure) ? promoData.structure : '';
+    return (st && st !== kind) ? (kind + '/' + st) : kind;
+  }
+  function buildPromoAgentText(u) {
+    var lines = [];
+    var head = '[' + promoTypeTag(u) + '] ' + u.name;
+    if (promoData.area) head += ' · ' + promoData.area;
+    lines.push(head);
+    var moneyLine = '보증금 ' + promoMoneyText(u.deposit) + ' / 월세 ' + promoMoneyText(u.rent);
+    if (u.pt === 'pre' || u.pt === 'post') moneyLine += ' (' + PT_LABEL[u.pt] + ')';
+    moneyLine += ' / 관리비 ' + promoMoneyText(u.fee);
+    lines.push(moneyLine);
+    if (u.kind === 'shop') lines.push('부가세: ' + (u.vat === 'inc' ? '포함' : '별도'));
+    lines.push('입주 가능일: ' + promoMoveInText());
+    var opts = promoOptLabels();
+    if (opts.length) lines.push('옵션: ' + opts.join(', '));
+    if (promoData.memo) lines.push('특징: ' + promoData.memo);
+    var n = promoData.photos.length;
+    lines.push(n > 0 ? ('매물 등록/안내 부탁드립니다. 사진 ' + n + '장 첨부합니다.') : '매물 등록/안내 부탁드립니다.');
+    return lines.join('\n');
+  }
+  function buildPromoDanggeunText(u) {
+    var kind = kindLabel(u.kind);
+    var st = promoData.structure || '';
+    var typeTxt = (st && st !== kind) ? (kind + ' · ' + st) : kind;
+    var lines = [];
+    lines.push('안녕하세요! ' + u.name + ' 새 입주자를 기다리고 있습니다.');
+    if (promoData.memo) lines.push(promoData.memo);
+    lines.push('');
+    lines.push('[' + u.name + ' 매물 정보]');
+    lines.push('✓ 유형: ' + typeTxt);
+    if (promoData.area) lines.push('✓ 평수: ' + promoData.area);
+    lines.push('✓ 보증금: ' + promoMoneyText(u.deposit));
+    lines.push('✓ 월세: ' + promoMoneyText(u.rent));
+    lines.push('✓ 관리비: ' + promoMoneyText(u.fee));
+    if (u.kind === 'shop') lines.push('✓ 부가세: ' + (u.vat === 'inc' ? '포함' : '별도'));
+    if (u.pt === 'pre' || u.pt === 'post') lines.push('✓ 납부 방식: ' + PT_LABEL[u.pt]);
+    lines.push('✓ 입주 가능일: ' + promoMoveInText());
+    var opts = promoOptLabels();
+    if (opts.length) lines.push('✓ 옵션: ' + opts.join(', '));
+    lines.push('');
+    if (promoData.photos.length > 0) lines.push('사진 ' + promoData.photos.length + '장도 함께 올렸어요.');
+    lines.push('편하게 문의 주세요.');
+    return lines.join('\n');
+  }
+  function buildPromoText(u) {
+    return promoTab === 'danggeun' ? buildPromoDanggeunText(u) : buildPromoAgentText(u);
+  }
+  function updatePromoText() {
+    var u = findUnit(promoUnitId);
+    if (!u || !promoData) return;
+    var text = buildPromoText(u);
+    $('promo-text').textContent = text;
+    var base = smsHref(u.agentPhone);
+    $('promo-sms').setAttribute('href', (base || 'sms:') + '?body=' + encodeURIComponent(text));
+    var hint = $('promo-sms-hint');
+    var tail = ' 문자 앱이 안 열리면 ‘문구 복사’로 붙여넣어 보내 주세요.';
+    if (base) hint.textContent = (u.agentName ? u.agentName + ' ' : '부동산 ') + '연락처로 문자가 열려요.' + tail;
+    else if (u.agentName) hint.textContent = u.agentName + '에 등록된 연락처가 없어 받는 사람 없이 문자 앱이 열려요.' + tail;
+    else hint.textContent = '호실에 부동산 연락처를 넣어 두면 그 번호로 문자가 열려요.' + tail;
+  }
+  function setPromoTab(tab) {
+    promoTab = tab === 'danggeun' ? 'danggeun' : 'agent';
+    $('promo-tab-agent').setAttribute('aria-pressed', promoTab === 'agent' ? 'true' : 'false');
+    $('promo-tab-danggeun').setAttribute('aria-pressed', promoTab === 'danggeun' ? 'true' : 'false');
+    updatePromoText();
+  }
+  function promoPhotoName(idx) {
+    var u = findUnit(promoUnitId);
+    var nm = String((u && u.name) ? u.name : '호실').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
+    return nm + '-방사진-' + (idx + 1) + '.jpg';
+  }
+  function renderPromoPhotos() {
+    var box = $('promo-photo-list');
+    clear(box);
+    var photos = promoData ? promoData.photos : [];
+    $('promo-photo-count').textContent = photos.length + '/' + PROMO_MAX_PHOTOS + '장';
+    for (var i = 0; i < photos.length; i++) {
+      (function (idx) {
+        var img = h('img', { alt: '방 사진 ' + (idx + 1) + ' 미리보기' });
+        img.src = photos[idx];
+        var view = h('button', { type: 'button', class: 'promo-ph-btn', 'data-promo-view': String(idx), 'aria-label': '방 사진 ' + (idx + 1) + ' 크게 보기' }, [img]);
+        var save = h('a', { class: 'btn ghost sm promo-ph-save', 'data-promo-save': String(idx), href: photos[idx], download: promoPhotoName(idx), 'aria-label': '방 사진 ' + (idx + 1) + ' 저장' }, ['저장']);
+        var del = h('button', { type: 'button', class: 'btn ghost sm promo-ph-del', 'data-promo-del': String(idx), 'aria-label': '방 사진 ' + (idx + 1) + ' 삭제' }, ['삭제']);
+        box.appendChild(h('div', { class: 'promo-ph', 'data-promo-photo': String(idx) }, [
+          view,
+          h('div', { class: 'promo-ph-acts' }, [save, del])
+        ]));
+      })(i);
+    }
+    box.hidden = photos.length === 0;
+  }
+  function openPromoModal(unitId) {
+    var u = findUnit(unitId);
+    if (!u) return;
+    promoUnitId = u.id;
+    promoData = loadPromo(u.id);
+    promoTab = 'agent';
+    $('promo-modal-title').textContent = u.name + ' 공실 홍보';
+    renderPromoAuto(u);
+    $('promo-area').value = promoData.area;
+    $('promo-structure').value = promoData.structure;
+    $('promo-movein').value = promoData.moveIn;
+    $('promo-memo').value = promoData.memo;
+    for (var i = 0; i < PROMO_OPTS.length; i++) {
+      $('promo-opt-' + PROMO_OPTS[i].id).checked = !!promoData.opts[PROMO_OPTS[i].id];
+    }
+    try { $('promo-photo').value = ''; } catch (e) {}
+    $('promo-tab-agent').setAttribute('aria-pressed', 'true');
+    $('promo-tab-danggeun').setAttribute('aria-pressed', 'false');
+    setPromoMsg('', false);
+    renderPromoPhotos();
+    updatePromoText();
+    openOvl($('promo-modal'));
+  }
+  function closePromoModal() {
+    promoUnitId = null;
+    promoData = null;
+    closeOvl($('promo-modal'));
+  }
+  function onPromoFieldChange() {
+    if (!promoUnitId || !promoData) return;
+    promoData.area = cleanText($('promo-area').value, 20);
+    promoData.structure = cleanText($('promo-structure').value, 20);
+    var mv = $('promo-movein').value;
+    promoData.moveIn = isRealISO(mv) ? mv : '';
+    promoData.memo = cleanText($('promo-memo').value, 60);
+    for (var i = 0; i < PROMO_OPTS.length; i++) {
+      var id = PROMO_OPTS[i].id;
+      if ($('promo-opt-' + id).checked) promoData.opts[id] = true;
+      else delete promoData.opts[id];
+    }
+    var res = savePromo(promoData);
+    var msgEl = $('promo-msg');
+    if (res !== 'ok') setPromoMsg(res === 'quota' ? promoQuotaMsg() : promoFailMsg(), true);
+    else if ((' ' + msgEl.className + ' ').indexOf(' err ') >= 0) setPromoMsg('', false);
+    updatePromoText();
+  }
+  function onPromoPhotoPick() {
+    var inp = $('promo-photo');
+    var files = inp && inp.files;
+    if (!files || !files.length || !promoUnitId || !promoData) return;
+    var list = [];
+    for (var i = 0; i < files.length; i++) list.push(files[i]);
+    var room = PROMO_MAX_PHOTOS - promoData.photos.length;
+    if (room <= 0) {
+      try { inp.value = ''; } catch (e0) {}
+      setPromoMsg('사진은 최대 ' + PROMO_MAX_PHOTOS + '장까지 넣을 수 있어요. 한 장을 지우고 다시 골라 주세요.', true);
+      return;
+    }
+    var skipped = 0;
+    if (list.length > room) { skipped = list.length - room; list = list.slice(0, room); }
+    setPromoMsg('사진을 줄이는 중이에요…', false);
+    var added = [];
+    var errors = [];
+    var idx = 0;
+    var finish = function () {
+      try { inp.value = ''; } catch (e0) {}
+      if (!promoUnitId || !promoData) return;
+      if (!added.length) {
+        setPromoMsg(errors.length ? errors[0] : '사진을 넣지 못했어요. 다시 골라 주세요.', true);
+        return;
+      }
+      var candidate = clonePromo(promoData);
+      candidate.photos = candidate.photos.concat(added);
+      var res = savePromo(candidate);
+      if (res !== 'ok') {
+        setPromoMsg(res === 'quota' ? promoQuotaMsg() : promoFailMsg(), true);
+        return;
+      }
+      promoData = candidate;
+      renderPromoPhotos();
+      updatePromoText();
+      var msg = '사진 ' + added.length + '장을 넣었어요.';
+      if (skipped > 0) msg += ' 최대 ' + PROMO_MAX_PHOTOS + '장이라 ' + skipped + '장은 빼고 넣었어요.';
+      if (errors.length) msg += ' (' + errors.length + '장은 열지 못했어요)';
+      setPromoMsg(msg, false);
+    };
+    var next = function () {
+      if (idx >= list.length) { finish(); return; }
+      var f = list[idx++];
+      compressImageFile(f, function (err, dataUrl) {
+        if (err) errors.push(err);
+        else added.push(dataUrl);
+        next();
+      });
+    };
+    next();
+  }
+  function askDeletePromoPhoto(idx, closeViewer) {
+    if (!promoData || !promoData.photos[idx]) return;
+    var u = findUnit(promoUnitId);
+    var nm = u ? u.name : '호실';
+    openConfirm('사진을 삭제할까요?', nm + ' 홍보 사진 ' + (idx + 1) + '을 지워요. 되돌릴 수 없어요.', '삭제', function () {
+      if (!promoData || !promoData.photos[idx]) return;
+      var candidate = clonePromo(promoData);
+      candidate.photos.splice(idx, 1);
+      var res = savePromo(candidate);
+      if (res !== 'ok') { setPromoMsg(res === 'quota' ? promoQuotaMsg() : promoFailMsg(), true); return; }
+      promoData = candidate;
+      if (closeViewer) { photoView = null; closeOvl($('photo-modal')); }
+      renderPromoPhotos();
+      updatePromoText();
+      toast('홍보 사진을 지웠어요');
+    });
+  }
+  function openPromoPhotoModal(idx) {
+    if (!promoData || !promoData.photos[idx]) return;
+    var u = findUnit(promoUnitId);
+    photoView = { kind: 'promo', index: idx };
+    $('photo-modal-title').textContent = (u ? u.name : '호실') + ' 방 사진 ' + (idx + 1);
+    $('photo-modal-sub').textContent = '공실 홍보 · 사진 ' + (idx + 1) + ' / ' + promoData.photos.length;
+    $('photo-modal-img').src = promoData.photos[idx];
+    $('photo-modal-img').alt = (u ? u.name : '호실') + ' 방 사진';
+    openOvl($('photo-modal'));
+  }
+  function copyPromoText() {
+    var text = $('promo-text').textContent;
+    if (!text) return;
+    copyText(text, function (ok) {
+      if (ok) toast('홍보 문구를 복사했어요. 원하는 곳에 붙여넣어 주세요.');
+      else toast('복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요.');
     });
   }
 
@@ -4544,6 +4996,7 @@
       else if (act === 'inc') openIncModal(findUnit(id));
       else if (act === 'rc') openRcModal(id);
       else if (act === 'mo') openMoModal(id);
+      else if (act === 'promo') openPromoModal(id);
     });
     $('due-list').addEventListener('click', function (ev) {
       var t = closestWith(ev.target, 'data-act');
@@ -4753,6 +5206,29 @@
     $('photo-modal').addEventListener('click', function (ev) { if (ev.target === this) closePhotoModal(); });
     $('photo-del').addEventListener('click', askDeletePhoto);
 
+    /* 공실 홍보 */
+    $('promo-modal-close').addEventListener('click', closePromoModal);
+    $('promo-close').addEventListener('click', closePromoModal);
+    $('promo-modal').addEventListener('click', function (ev) { if (ev.target === this) closePromoModal(); });
+    $('promo-tab-agent').addEventListener('click', function () { setPromoTab('agent'); });
+    $('promo-tab-danggeun').addEventListener('click', function () { setPromoTab('danggeun'); });
+    $('promo-area').addEventListener('input', onPromoFieldChange);
+    $('promo-structure').addEventListener('input', onPromoFieldChange);
+    $('promo-movein').addEventListener('input', onPromoFieldChange);
+    $('promo-movein').addEventListener('change', onPromoFieldChange);
+    $('promo-memo').addEventListener('input', onPromoFieldChange);
+    for (i = 0; i < PROMO_OPTS.length; i++) {
+      $('promo-opt-' + PROMO_OPTS[i].id).addEventListener('change', onPromoFieldChange);
+    }
+    $('promo-photo').addEventListener('change', onPromoPhotoPick);
+    $('promo-photo-list').addEventListener('click', function (ev) {
+      var v = closestWith(ev.target, 'data-promo-view');
+      if (v) { openPromoPhotoModal(parseInt(v.getAttribute('data-promo-view'), 10)); return; }
+      var d = closestWith(ev.target, 'data-promo-del');
+      if (d) { askDeletePromoPhoto(parseInt(d.getAttribute('data-promo-del'), 10), false); }
+    });
+    $('promo-copy').addEventListener('click', copyPromoText);
+
     /* 단골 업체 */
     $('vendor-add').addEventListener('click', function () { openVendorModal(null); });
     $('vendor-list').addEventListener('click', function (ev) {
@@ -4820,6 +5296,7 @@
       else if (!$('rc-modal').hidden) closeOvl($('rc-modal'));
       else if (!$('inc-modal').hidden) closeOvl($('inc-modal'));
       else if (!$('exp-modal').hidden) closeOvl($('exp-modal'));
+      else if (!$('promo-modal').hidden) closePromoModal();
       else if (!$('unit-modal').hidden) closeOvl($('unit-modal'));
     });
   }
