@@ -386,6 +386,14 @@
     transition: transform .15s ease-out;
   }
   .rsms:active { transform: scale(.94); }
+  .rcopy {
+    flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 999px; background: var(--fill); color: var(--text);
+    font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    transition: transform .15s ease-out;
+  }
+  .rcopy:active { transform: scale(.94); }
 
   /* ---------- 공과금 N빵 ---------- */
   .fl { display: block; font-size: 14px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
@@ -651,6 +659,58 @@
 
   .rc-sub { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--quiet); }
 
+  /* ---------- 경비 사진 ---------- */
+  .ph-attach { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .ph-pick { position: relative; overflow: hidden; cursor: pointer; }
+  .ph-pick .glyph { pointer-events: none; }
+  .ph-file { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .ph-prev { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ph-prev img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--fill); display: block; }
+  .ph-msg { margin: 6px 2px 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .ph-msg.err { color: var(--red); font-weight: 700; }
+  .pbadge {
+    flex: 0 0 auto; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px;
+    background: var(--blue-bg); color: var(--blue); font-size: 13px; font-weight: 800; white-space: nowrap;
+    transition: transform .15s ease-out;
+  }
+  .pbadge:active { transform: scale(.94); }
+  .photo-dialog { max-width: 460px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+  .photo-sub { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .photo-big { display: block; width: 100%; max-height: 56vh; object-fit: contain; border-radius: 12px; background: var(--fill); }
+
+  /* ---------- 단골 업체 전화번호부 ---------- */
+  .vd-intro { margin: 2px 0 8px; }
+  .vd-list { display: flex; flex-direction: column; gap: 8px; }
+  .vcard { background: var(--fill); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .v-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .ab.vcat { background: var(--blue-bg); color: var(--blue); }
+  .v-name { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .v-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .v-phone { font-size: 15px; font-weight: 800; }
+  .v-memo { font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .v-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .v-acts .btn { min-width: 0; padding: 0 6px; background: var(--card); }
+  .v-acts .v-call { background: var(--key); color: var(--on-key); }
+  .v-acts .v-call.off { background: var(--fill); color: var(--quiet); }
+  .vd-addbtn { margin-top: 10px; }
+  .vd-empty { padding: 12px 0 4px; }
+
+  /* ---------- 퇴거 정산 ---------- */
+  .ab.mo { background: var(--amber-bg); color: var(--amber); }
+  .u-actions.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .u-actions.three .btn { padding: 0 4px; font-size: 13.5px; letter-spacing: -.02em; }
+  .mo-sec-t { margin: 10px 0 2px; font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mo-sec-t .quiet-t { font-weight: 600; }
+  .mo-res { margin-top: 12px; background: var(--fill); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .mo-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 30px; padding: 3px 0; font-size: 14px; font-weight: 600; color: var(--quiet); }
+  .mo-row b { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .mo-row.mo-total { margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .mo-row.mo-total b { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .mo-row.mo-total b.mo-neg { color: var(--red); }
+  .mo-note { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .mo-longf { margin-top: 10px; }
+  .sheet-foot.one { grid-template-columns: 1fr; }
+
   .dialog { width: 100%; max-width: 360px; background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
   .dialog h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
   .dialog p { margin: 0; font-size: 15px; color: var(--quiet); line-height: 1.5; }
@@ -852,6 +912,20 @@
         <button type="button" class="btn key" id="exp-empty-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>경비 추가</button>
       </section>
       <p class="foot-note"><b>일반 수리(수익적 지출)</b>는 그해 비용, <b>큰 공사(자본적 지출)</b>는 내용연수를 늘리거나 가치를 높이는 공사로 감가상각해요. 600만 원 이상이면 세무사 확인을 권해요.</p>
+
+      <section class="card" id="vendor-card" aria-label="단골 업체 전화번호부">
+        <div class="sec-top">
+          <h2>단골 업체</h2>
+          <span class="quiet-t" id="vendor-count"></span>
+        </div>
+        <p class="small vd-intro">자주 부르는 수리 업체를 적어 두면 <b>전화</b> 버튼 한 번으로 바로 걸 수 있어요.</p>
+        <div class="vd-list" id="vendor-list"></div>
+        <div class="empty-box vd-empty" id="vendor-empty">
+          <p class="empty-t">아직 적어 둔 업체가 없어요</p>
+          <p class="empty-s">설비·도배·보일러처럼 자주 부르는 업체를 하나씩 적어 보세요.</p>
+        </div>
+        <button type="button" class="btn key sm block vd-addbtn" id="vendor-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>업체 추가</button>
+      </section>
     </section>
 
     <!-- 5. 세금 달력 -->
@@ -1286,6 +1360,20 @@
         <span class="fl">내용</span>
         <input id="ef-text" type="text" maxlength="80" placeholder="예: 보일러 부품 교체" autocomplete="off">
       </label>
+      <div class="fld">
+        <span class="fl">사진·영수증 <span class="fl-s">고르면 가로 800px 이하로 줄여 저장해요</span></span>
+        <div class="ph-attach">
+          <label class="btn ghost sm ph-pick">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>사진 고르기
+            <input type="file" id="ef-photo" class="ph-file" accept="image/*">
+          </label>
+          <div class="ph-prev" id="ef-photo-prev" hidden>
+            <img id="ef-photo-img" alt="첨부한 영수증 사진 미리보기">
+            <button type="button" class="btn ghost sm" id="ef-photo-remove">빼기</button>
+          </div>
+        </div>
+        <p class="ph-msg" id="ef-photo-msg" role="alert" hidden></p>
+      </div>
       <p class="formerr" id="exp-form-err" role="alert" hidden></p>
       <div class="sheet-foot">
         <button type="button" class="btn ghost" id="exp-cancel">취소</button>
@@ -1407,6 +1495,105 @@
     <div class="sheet-foot">
       <button type="button" class="btn ghost" id="bld-cancel">닫기</button>
       <button type="button" class="btn key" id="bld-add">건물 추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- 경비 사진 크게 보기 -->
+<div class="ovl center" id="photo-modal" hidden>
+  <div class="dialog photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="sheet-head">
+      <h2 id="photo-modal-title">경비 사진</h2>
+      <button type="button" class="iconbtn" id="photo-modal-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <p class="photo-sub" id="photo-modal-sub"></p>
+    <img class="photo-big" id="photo-modal-img" alt="경비 영수증 사진">
+    <div class="dialog-foot">
+      <button type="button" class="btn ghost" id="photo-close">닫기</button>
+      <button type="button" class="btn danger" id="photo-del">사진 삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 단골 업체 추가·수정 -->
+<div class="ovl" id="vendor-modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vendor-modal-title">
+    <div class="sheet-head">
+      <h2 id="vendor-modal-title">업체 추가</h2>
+      <button type="button" class="iconbtn" id="vendor-modal-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <form id="vendor-form" class="form" novalidate>
+      <div class="fld">
+        <label class="fl" for="vf-cat">분야</label>
+        <div class="selwrap">
+          <select id="vf-cat">
+            <option value="plumb">설비</option>
+            <option value="paper">도배</option>
+            <option value="boiler">보일러</option>
+            <option value="elec">전기</option>
+            <option value="leak">누수</option>
+            <option value="clean">청소</option>
+            <option value="etc">기타</option>
+          </select>
+          <svg class="glyph selchev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </div>
+      </div>
+      <label class="fld">
+        <span class="fl">업체명</span>
+        <input id="vf-name" type="text" maxlength="30" placeholder="예: OO설비" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span class="fl">전화번호</span>
+        <input id="vf-phone" type="tel" maxlength="24" placeholder="전화번호" autocomplete="off" inputmode="tel">
+      </label>
+      <label class="fld">
+        <span class="fl">메모 <span class="fl-s">선택</span></span>
+        <input id="vf-memo" type="text" maxlength="60" placeholder="예: 출장비 별도, 주말 가능" autocomplete="off">
+      </label>
+      <p class="formerr" id="vendor-form-err" role="alert" hidden></p>
+      <div class="sheet-foot">
+        <button type="button" class="btn ghost" id="vendor-cancel">취소</button>
+        <button type="submit" class="btn key" id="vendor-save">추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 퇴거 정산 -->
+<div class="ovl" id="mo-modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mo-modal-title">
+    <div class="sheet-head">
+      <h2 id="mo-modal-title">퇴거 정산</h2>
+      <button type="button" class="iconbtn" id="mo-modal-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <p class="rc-sub" id="mo-sub"></p>
+    <div class="mo-sec-t">체크리스트 <span class="quiet-t" id="mo-count"></span></div>
+    <div class="cklist" id="mo-list"></div>
+    <div class="mo-sec-t">돈 정산 <span class="quiet-t">퇴거일 기준</span></div>
+    <div class="fld-row">
+      <label class="fld">
+        <span class="fl">미납 월세·관리비</span>
+        <span class="inwrap"><input id="mo-unpaid" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="inunit">원</span></span>
+      </label>
+      <label class="fld">
+        <span class="fl">원상복구 공제액</span>
+        <span class="inwrap"><input id="mo-restore" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="inunit">원</span></span>
+      </label>
+    </div>
+    <label class="fld mo-longf">
+      <span class="fl">장기수선충당금 <span class="fl-s">세입자에게 돌려줄 적립금</span></span>
+      <span class="inwrap"><input id="mo-long" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="inunit">원</span></span>
+    </label>
+    <section class="mo-res" aria-live="polite">
+      <div class="mo-row"><span>총 보증금</span><b id="mo-dep">0원</b></div>
+      <div class="mo-row"><span>− 미납 월세·관리비</span><b id="mo-r-unpaid">0원</b></div>
+      <div class="mo-row"><span>− 원상복구 공제액</span><b id="mo-r-restore">0원</b></div>
+      <div class="mo-row"><span>+ 장기수선충당금</span><b id="mo-r-long">0원</b></div>
+      <div class="mo-row mo-total"><span>돌려줄 금액</span><b id="mo-result">0원</b></div>
+      <p class="mo-note" id="mo-note"></p>
+    </section>
+    <div class="sheet-foot one">
+      <button type="button" class="btn ghost" id="mo-close">닫기</button>
     </div>
   </div>
 </div>
@@ -1539,6 +1726,12 @@
   var incUnitId = null;
   var incType = 'house';
   var rcUnitId = null;
+  var moUnitId = null;
+  var moCur = null;
+  var editingVendorId = null;
+  var vendors = [];
+  var expPhotoPending = null;
+  var photoViewId = null;
   var toastTimer = null;
   var stManual = false;
   var bfeeKind = 'house';
@@ -1571,6 +1764,25 @@
   ];
   var BROKER_RECEIPTS = ['unknown', 'cash', 'taxinv', 'card', 'simple'];
   function isBrokerReceipt(v) { return BROKER_RECEIPTS.indexOf(v) >= 0; }
+  var VENDOR_CATS = [
+    { id: 'plumb', label: '설비' },
+    { id: 'paper', label: '도배' },
+    { id: 'boiler', label: '보일러' },
+    { id: 'elec', label: '전기' },
+    { id: 'leak', label: '누수' },
+    { id: 'clean', label: '청소' },
+    { id: 'etc', label: '기타' }
+  ];
+  var MO_ITEMS = [
+    { id: 'bill', name: '공과금 최종 정산(전기·가스·수도)', note: '마지막 검침일까지 정산하고 영수증을 받아 두세요' },
+    { id: 'reserve', name: '장기수선충당금 정산', note: '세입자가 낸 적립금은 돌려주고, 돌려줄 금액에 더해요' },
+    { id: 'damage', name: '원상복구/파손 확인', note: '청소·도배·파손 견적을 확인해 공제액에 적어요' },
+    { id: 'key', name: '열쇠/카드키 회수', note: '예비 열쇠까지 모두 돌려받았는지 확인해요' },
+    { id: 'lock', name: '도어록 비밀번호 변경', note: '퇴거 당일 새 비밀번호로 바꿔요' },
+    { id: 'leave', name: '전입세대 퇴거 확인', note: '전입세대 열람으로 세입자가 전출했는지 확인해요' }
+  ];
+  var PHOTO_MAX_SIDE = 800;
+  var PHOTO_QUALITY = 0.6;
   function normHugOrg(v) {
     var s = String(v == null ? '' : v).trim();
     if (!s) return '';
@@ -1833,7 +2045,7 @@
   function hideErr(id) { var el = $(id); el.hidden = true; el.textContent = ''; }
 
   /* ---------------- 모달 열고 닫기 ---------------- */
-  var OVLS = ['unit-modal', 'exp-modal', 'inc-modal', 'rc-modal', 'bld-modal', 'confirm-modal'];
+  var OVLS = ['unit-modal', 'exp-modal', 'inc-modal', 'rc-modal', 'bld-modal', 'mo-modal', 'vendor-modal', 'photo-modal', 'confirm-modal'];
   function refreshBodyLock() {
     var any = false;
     for (var i = 0; i < OVLS.length; i++) { if (!$ (OVLS[i]).hidden) any = true; }
@@ -1996,6 +2208,11 @@
     if (rb) out.push(rb);
     var hb = hugBadge(u);
     if (hb) out.push(hb);
+    var mov = loadMoveout(u.id);
+    var mdn = moDoneCount(mov);
+    if (mdn > 0 || mov.unpaid > 0 || mov.restore > 0 || mov.longRepair > 0) {
+      out.push(h('span', { class: 'ab mo', text: '퇴거 정산 ' + mdn + '/' + MO_ITEMS.length }));
+    }
     var mk = marketInfo(u);
     if (mk) out.push(h('span', { class: 'ab mkt ' + mk.level, text: mk.text, title: '시세 대비 ' + mk.pctTxt + (mk.byDeposit ? ' · 환산 월세 비교' : ' · 월세 비교') }));
     return out.length ? h('div', { class: 'ubadges' }, out) : null;
@@ -2092,9 +2309,10 @@
     }
     var meta = metaKids.length ? h('div', { class: 'u-meta' }, metaKids) : null;
     var memo = u.memo ? h('p', { class: 'u-memo', text: u.memo }) : null;
-    var acts1 = h('div', { class: 'u-actions' }, [
+    var acts1 = h('div', { class: 'u-actions three' }, [
       h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'inc', 'data-id': u.id }, ['증액 계산']),
-      h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'rc', 'data-id': u.id }, ['재계약 준비'])
+      h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'rc', 'data-id': u.id }, ['재계약 준비']),
+      h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'mo', 'data-id': u.id }, ['퇴거 정산'])
     ]);
     var acts2 = h('div', { class: 'u-actions sub' }, [
       h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'edit', 'data-id': u.id }, [icon('pencil'), '수정']),
@@ -2305,11 +2523,21 @@
   }
 
   /* ---------------- 재계약 체크리스트 ---------------- */
+  function rcNoticeWindow(u) {
+    var shop = u.kind === 'shop';
+    return {
+      from: u.end ? addMonths(u.end, -6) : '',
+      to: u.end ? addMonths(u.end, shop ? -1 : -2) : '',
+      toLabel: shop ? '1개월 전' : '2개월 전',
+      text: shop ? '6~1개월 전' : '6~2개월 전'
+    };
+  }
   function rcItems(u) {
     var items = [];
     var end = u.end;
-    var winFrom = end ? addMonths(end, -6) : '';
-    var winTo = end ? addMonths(end, -2) : '';
+    var w = rcNoticeWindow(u);
+    var winFrom = w.from;
+    var winTo = w.to;
     var openNow = false;
     if (end) {
       var d = daysLeft(end);
@@ -2319,7 +2547,7 @@
     items.push({
       id: 'notice',
       name: '갱신 의사·조건 통지',
-      note: end ? ('만료 6개월 전 ' + fmtDot(winFrom) + ' ~ 2개월 전 ' + fmtDot(winTo) + ' 사이에 문자·내용증명으로') : '만기일을 적으면 통지 시기를 계산해 드려요',
+      note: end ? ('만료 6개월 전 ' + fmtDot(winFrom) + ' ~ ' + w.toLabel + ' ' + fmtDot(winTo) + ' 사이에 문자·내용증명으로') : '만기일을 적으면 통지 시기를 계산해 드려요',
       hot: openNow
     });
     items.push({ id: 'contract', name: '새 계약서 작성 · 확정일자 안내', note: '표준계약서로 쓰고, 임차인에게 확정일자·전입신고 안내' });
@@ -2993,7 +3221,7 @@
 
     var note = '';
     if (incType === 'shop') {
-      note = '상가는 차임·보증금 각 5%가 상한이고, 올린 뒤 1년 안에는 다시 올릴 수 없어요. 서울에서 환산보증금이 9억을 넘으면 이 상한 규정이 적용되지 않아요.';
+      note = '상가는 차임·보증금 각 5%가 상한이고, 올린 뒤 1년 안에는 다시 올릴 수 없어요. 서울에서 환산보증금이 9억을 넘으면 이 상한 규정이 적용되지 않아요. 임차인의 갱신요구권은 만료 6~1개월 전에 행사해요.';
     } else if (incType === 'reg') {
       note = '등록 민간임대는 새 임차인과의 신규계약에도 5% 상한이 적용되고, 올린 뒤 1년 안에는 다시 올릴 수 없어요.';
     } else {
@@ -3070,6 +3298,7 @@
     if (u.end) {
       var d = daysLeft(u.end);
       if (d !== null) sub += ' (' + (d >= 0 ? 'D-' + d : 'D+' + (-d)) + ')';
+      sub += ' · 갱신 통지 ' + rcNoticeWindow(u).text;
     }
     $('rc-sub').textContent = sub;
     renderRcList();
@@ -3104,6 +3333,120 @@
     else { sSet(k, todayISO()); toast('완료로 표시했어요'); }
     renderRcList();
     renderUnits();
+  }
+
+  /* ---------------- 퇴거 정산 ---------------- */
+  function moKey(unitId) { return 'moveout:' + unitId; }
+  function emptyMoveout() { return { checks: {}, unpaid: 0, restore: 0, longRepair: 0 }; }
+  function moAmount(v) {
+    if (typeof v === 'number') return (isFinite(v) && v > 0) ? Math.round(v) : 0;
+    var s = String(v == null ? '' : v).trim();
+    if (s.charAt(0) === '-') return 0;
+    return toAmount(s);
+  }
+  function normMoveout(raw) {
+    var m = raw || {};
+    var out = emptyMoveout();
+    var ck = (m.checks && typeof m.checks === 'object') ? m.checks : {};
+    for (var i = 0; i < MO_ITEMS.length; i++) {
+      var id = MO_ITEMS[i].id;
+      if (ck[id]) out.checks[id] = isISO(ck[id]) ? ck[id] : todayISO();
+    }
+    out.unpaid = moAmount(m.unpaid);
+    out.restore = moAmount(m.restore);
+    out.longRepair = moAmount(m.longRepair);
+    return out;
+  }
+  function loadMoveout(unitId) { return normMoveout(parseJSON(sGet(moKey(unitId)))); }
+  function moDoneCount(m) {
+    var n = 0;
+    for (var i = 0; i < MO_ITEMS.length; i++) { if (m && m.checks[MO_ITEMS[i].id]) n++; }
+    return n;
+  }
+  function moCalc(u, m) {
+    var dep = toAmount(u ? u.deposit : 0);
+    var unpaid = toAmount(m ? m.unpaid : 0);
+    var restore = toAmount(m ? m.restore : 0);
+    var longRepair = toAmount(m ? m.longRepair : 0);
+    return { dep: dep, unpaid: unpaid, restore: restore, longRepair: longRepair, result: dep - unpaid - restore + longRepair };
+  }
+  function saveMoveout() {
+    if (!moUnitId || !moCur) return;
+    if (!sSet(moKey(moUnitId), JSON.stringify(moCur))) toast('퇴거 정산 내용을 저장하지 못했어요');
+  }
+  function renderMoveoutList() {
+    var u = findUnit(moUnitId);
+    if (!u || !moCur) return;
+    var box = $('mo-list');
+    clear(box);
+    for (var i = 0; i < MO_ITEMS.length; i++) {
+      (function (it) {
+        var done = moCur.checks[it.id];
+        var ck = h('span', { class: 'ckbox' + (done ? ' on' : '') }, [icon(done ? 'check' : 'circle')]);
+        var nameEl = h('span', { class: 'ck-name' + (done ? ' done' : ''), text: it.name });
+        var noteEl = h('span', { class: 'ck-note', text: it.note });
+        var kids = [ck, h('span', { class: 'ck-l' }, [nameEl, noteEl])];
+        if (done) kids.push(h('span', { class: 'dday green', text: '완료 ' + fmtDot(done) }));
+        box.appendChild(h('button', {
+          type: 'button', class: 'ckrow', 'data-mo': it.id,
+          'aria-pressed': done ? 'true' : 'false',
+          'aria-label': it.name + (done ? ' 완료, 누르면 되돌립니다' : ' 완료로 표시')
+        }, kids));
+      })(MO_ITEMS[i]);
+    }
+    $('mo-count').textContent = moDoneCount(moCur) + '/' + MO_ITEMS.length + ' 완료';
+  }
+  function updateMoCalc() {
+    var u = findUnit(moUnitId);
+    if (!u || !moCur) return;
+    var c = moCalc(u, moCur);
+    $('mo-dep').textContent = won(c.dep);
+    $('mo-r-unpaid').textContent = won(c.unpaid);
+    $('mo-r-restore').textContent = won(c.restore);
+    $('mo-r-long').textContent = won(c.longRepair);
+    var res = $('mo-result');
+    res.textContent = won(c.result);
+    res.className = c.result < 0 ? 'mo-neg' : '';
+    var note = '';
+    if (c.result < 0) note = '돌려줄 금액이 마이너스예요. 부족분 ' + won(-c.result) + '은 세입자에게 더 받아야 해요.';
+    else if (c.unpaid + c.restore + c.longRepair === 0) note = '금액을 적으면 보증금에서 빼고 더해 돌려줄 금액을 바로 계산해요.';
+    $('mo-note').textContent = note;
+  }
+  function openMoModal(id) {
+    var u = findUnit(id);
+    if (!u) return;
+    moUnitId = id;
+    moCur = loadMoveout(id);
+    $('mo-modal-title').textContent = u.name + ' 퇴거 정산';
+    var sub = kindLabel(u.kind) + ' · 보증금 ' + won(u.deposit);
+    if (u.end) sub += ' · 만기 ' + fmtDot(u.end);
+    $('mo-sub').textContent = sub;
+    $('mo-unpaid').value = moCur.unpaid ? comma(moCur.unpaid) : '';
+    $('mo-restore').value = moCur.restore ? comma(moCur.restore) : '';
+    $('mo-long').value = moCur.longRepair ? comma(moCur.longRepair) : '';
+    renderMoveoutList();
+    updateMoCalc();
+    openOvl($('mo-modal'));
+  }
+  function closeMoModal() {
+    closeOvl($('mo-modal'));
+    moUnitId = null;
+    moCur = null;
+    renderUnits();
+  }
+  function toggleMoCheck(itemId) {
+    if (!moUnitId || !moCur) return;
+    if (moCur.checks[itemId]) { delete moCur.checks[itemId]; toast('완료 표시를 지웠어요'); }
+    else { moCur.checks[itemId] = todayISO(); toast('완료로 표시했어요'); }
+    saveMoveout();
+    renderMoveoutList();
+    updateMoCalc();
+  }
+  function onMoAmount(field, digits) {
+    if (!moCur) return;
+    moCur[field] = digits ? parseInt(digits, 10) : 0;
+    saveMoveout();
+    updateMoCalc();
   }
 
   /* ---------------- 건물 칩·관리 ---------------- */
@@ -3303,6 +3646,59 @@
     if (!base) return '';
     return base + '?body=' + encodeURIComponent(rentSmsBody(u, paid));
   }
+  function fallbackCopyText(text, cb) {
+    var ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      try { ta.focus(); } catch (e) {}
+      try { if (ta.select) ta.select(); } catch (e) {}
+      try { if (ta.setSelectionRange) ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      cb(ok);
+    } catch (e) {
+      if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      cb(false);
+    }
+  }
+  function copyText(text, done) {
+    var nav = (typeof navigator !== 'undefined') ? navigator : null;
+    var clip = nav && nav.clipboard;
+    if (clip && typeof clip.writeText === 'function') {
+      var settled = false;
+      var finish = function (ok) {
+        if (settled) return;
+        settled = true;
+        if (ok) done(true); else fallbackCopyText(text, done);
+      };
+      try {
+        var p = clip.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { finish(true); }, function () { finish(false); });
+        } else {
+          finish(true);
+        }
+      } catch (e) { finish(false); }
+      return;
+    }
+    fallbackCopyText(text, done);
+  }
+  function copyRentSms(unitId) {
+    var u = findUnit(unitId);
+    if (!u) return;
+    var paid = sGet(payKey(u.id)) === 'paid';
+    copyText(rentSmsBody(u, paid), function (ok) {
+      if (ok) toast('문자 내용을 복사했어요. 문자 앱에 붙여넣어 보내세요.');
+      else toast('복사가 안 됐어요. 문자 버튼으로 보내 주세요.');
+    });
+  }
   function rentRow(u, paid) {
     var pt = u.pt || 'unknown';
     var state = h('span', { class: 'rstate ' + (paid ? 'paid' : 'unpaid') }, [icon(paid ? 'check-circle' : 'circle'), paid ? '수납 완료' : '미납']);
@@ -3335,6 +3731,10 @@
       }, ['문자']);
       smsA.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); });
       kids.push(smsA);
+      kids.push(h('button', {
+        type: 'button', class: 'rcopy', 'data-copy': u.id,
+        'aria-label': u.name + ' ' + (u.tenantName || '세입자') + '에게 ' + rentYM.m + '월 월세 ' + (paid ? '수납 감사' : '미납 안내') + ' 문자 복사'
+      }, ['복사']));
     }
     if (u.kind === 'shop') {
       var sent = sGet(vatKey(u.id)) === 'sent';
@@ -3533,6 +3933,128 @@
     });
     return out;
   }
+  /* ---------------- 경비 사진·영수증 ---------------- */
+  function photoKey(expId) { return 'exp_photo:' + expId; }
+  function expHasPhoto(expId) { return !!sGet(photoKey(expId)); }
+  function isQuotaError(e) {
+    if (!e) return false;
+    var n = String(e.name || '');
+    var c = Number(e.code);
+    return n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED' || c === 22 || c === 1014;
+  }
+  function sSetPhoto(key, value) {
+    if (!ls) return 'fail';
+    try { ls.setItem(key, value); return 'ok'; }
+    catch (e) { return isQuotaError(e) ? 'quota' : 'fail'; }
+  }
+  function photoErrMsg(r) {
+    if (r === 'quota') return '사진 저장 공간이 가득 찼어요. 예전 경비 사진을 몇 장 지우면 다시 저장할 수 있어요.';
+    return '사진을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+  function setPhotoMsg(msg, isErr) {
+    var el = $('ef-photo-msg');
+    if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'ph-msg'; return; }
+    el.textContent = msg;
+    el.className = 'ph-msg' + (isErr ? ' err' : '');
+    el.hidden = false;
+  }
+  function renderExpPhoto() {
+    var url = expPhotoPending === null ? (editingExpId ? sGet(photoKey(editingExpId)) : '') : expPhotoPending;
+    var prev = $('ef-photo-prev');
+    var img = $('ef-photo-img');
+    if (url) {
+      img.src = url;
+      prev.hidden = false;
+    } else {
+      try { if (img.removeAttribute) img.removeAttribute('src'); else img.src = ''; } catch (e) {}
+      prev.hidden = true;
+    }
+  }
+  function compressImageFile(file, cb) {
+    try {
+      if (!file) { cb('파일을 읽지 못했어요. 다시 골라 주세요.'); return; }
+      var type = String(file.type || '');
+      if (type && type.indexOf('image/') !== 0) { cb('사진 파일(이미지)만 붙일 수 있어요.'); return; }
+      var FR = window.FileReader;
+      var Img = window.Image;
+      if (!FR || !Img) { cb('이 브라우저에서는 사진을 읽을 수 없어요.'); return; }
+      var reader = new FR();
+      reader.onerror = function () { cb('사진을 읽지 못했어요. 다시 골라 주세요.'); };
+      reader.onload = function () {
+        var img = new Img();
+        img.onerror = function () { cb('사진을 열지 못했어요. 다른 사진으로 다시 시도해 주세요.'); };
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth || img.width || 0;
+            var h = img.naturalHeight || img.height || 0;
+            if (!w || !h) { cb('사진 크기를 확인하지 못했어요.'); return; }
+            var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+            var tw = Math.max(1, Math.round(w * scale));
+            var th = Math.max(1, Math.round(h * scale));
+            var cv = document.createElement('canvas');
+            cv.width = tw;
+            cv.height = th;
+            var cx = cv.getContext('2d');
+            if (!cx) { cb('사진을 줄이지 못했어요.'); return; }
+            cx.fillStyle = '#ffffff';
+            cx.fillRect(0, 0, tw, th);
+            cx.drawImage(img, 0, 0, tw, th);
+            var url = cv.toDataURL('image/jpeg', PHOTO_QUALITY);
+            if (!url || url.indexOf('data:image/') !== 0) { cb('사진을 저장용으로 바꾸지 못했어요.'); return; }
+            cb(null, url);
+          } catch (e) { cb('사진을 줄이는 중 문제가 생겼어요.'); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    } catch (e) { cb('사진을 읽지 못했어요. 다시 골라 주세요.'); }
+  }
+  function onExpPhotoPick() {
+    var inp = $('ef-photo');
+    var file = inp && inp.files && inp.files[0];
+    if (!file) return;
+    setPhotoMsg('사진을 줄이는 중이에요…', false);
+    compressImageFile(file, function (err, dataUrl) {
+      try { inp.value = ''; } catch (e) {}
+      if (err) { renderExpPhoto(); setPhotoMsg(err, true); return; }
+      expPhotoPending = dataUrl;
+      renderExpPhoto();
+      setPhotoMsg('사진을 붙였어요. 저장을 누르면 함께 저장돼요.', false);
+    });
+  }
+  function onExpPhotoRemove() {
+    expPhotoPending = '';
+    renderExpPhoto();
+    setPhotoMsg('사진을 뺐어요. 저장을 누르면 지워져요.', false);
+  }
+  function openPhotoModal(expId) {
+    var e = findExp(expId);
+    var url = sGet(photoKey(expId));
+    if (!e || !url) { toast('사진이 없어요'); return; }
+    photoViewId = expId;
+    $('photo-modal-title').textContent = e.text || '경비 사진';
+    $('photo-modal-sub').textContent = (fmtDot(e.date) || '날짜 없음') + ' · ' + catLabel(e.cat) + ' · ' + won(e.amount) + (e.unit ? ' · ' + e.unit : '');
+    $('photo-modal-img').src = url;
+    $('photo-modal-img').alt = (e.text || '경비') + ' 영수증 사진';
+    openOvl($('photo-modal'));
+  }
+  function closePhotoModal() {
+    photoViewId = null;
+    closeOvl($('photo-modal'));
+  }
+  function askDeletePhoto() {
+    var id = photoViewId;
+    var e = id ? findExp(id) : null;
+    if (!e) return;
+    openConfirm('사진을 삭제할까요?', '"' + (e.text || '경비') + '"에 붙인 사진을 지워요. 되돌릴 수 없어요.', '삭제', function () {
+      sDel(photoKey(id));
+      photoViewId = null;
+      closeOvl($('photo-modal'));
+      toast('경비 사진을 삭제했어요');
+      renderExpenses();
+    });
+  }
+
   function expRow(e) {
     var tags = [];
     if (curBld === '' && buildings.length > 1) tags.push(h('span', { text: bldName(expBldId(e)) }));
@@ -3549,7 +4071,12 @@
       h('span', { class: 'e-l2' }, tags)
     ]);
     var del = h('button', { type: 'button', class: 'iconbtn', 'data-del': e.id, 'aria-label': (e.text || '경비') + ' 삭제' }, [icon('trash')]);
-    return h('div', { class: 'erow' }, [main, del]);
+    var rowKids = [main];
+    if (expHasPhoto(e.id)) {
+      rowKids.push(h('button', { type: 'button', class: 'pbadge', 'data-photo': e.id, 'aria-label': (e.text || '경비') + ' 사진 크게 보기' }, ['📷 사진']));
+    }
+    rowKids.push(del);
+    return h('div', { class: 'erow' }, rowKids);
   }
   function spendShort(id) { return id === 'cap' ? '큰 공사' : '일반 수리'; }
   function renderExpenses() {
@@ -3630,6 +4157,10 @@
     setSpendSel(e ? e.spend : 'rev');
     $('exp-save').textContent = e ? '수정 저장' : '추가';
     hideErr('exp-form-err');
+    expPhotoPending = null;
+    try { $('ef-photo').value = ''; } catch (err0) {}
+    renderExpPhoto();
+    setPhotoMsg('', false);
     openOvl($('exp-modal'));
   }
   function submitExpForm(ev) {
@@ -3658,6 +4189,15 @@
     e.receipt = receipt;
     e.spend = expSpendSel;
     e.bld = buildings.length ? ($('ef-bld').value || expBldId({ bld: '' })) : '';
+    if (expPhotoPending !== null) {
+      if (expPhotoPending === '') {
+        sDel(photoKey(e.id));
+      } else {
+        var pr = sSetPhoto(photoKey(e.id), expPhotoPending);
+        if (pr !== 'ok') { showErr('exp-form-err', photoErrMsg(pr)); return; }
+      }
+    }
+    expPhotoPending = null;
     if (isNew) exps.push(e);
     saveExp(e);
     closeOvl($('exp-modal'));
@@ -3671,10 +4211,110 @@
     if (!e) return;
     openConfirm('경비 항목을 삭제할까요?', '"' + (e.text || '경비') + '" ' + won(e.amount) + ' 기록을 지워요. 되돌릴 수 없어요.', '삭제', function () {
       sDel('exp:' + id);
+      sDel(photoKey(id));
       exps = exps.filter(function (x) { return x.id !== id; });
       toast('경비 항목을 삭제했어요');
       renderExpenses();
       renderTax();
+    });
+  }
+
+  /* ---------------- 단골 업체 전화번호부 ---------------- */
+  function isVendorCat(id) { for (var i = 0; i < VENDOR_CATS.length; i++) { if (VENDOR_CATS[i].id === id) return true; } return false; }
+  function vcatLabel(id) { for (var i = 0; i < VENDOR_CATS.length; i++) { if (VENDOR_CATS[i].id === id) return VENDOR_CATS[i].label; } return '기타'; }
+  function normVendor(raw) {
+    var v = raw || {};
+    return {
+      id: String(v.id == null ? '' : v.id),
+      cat: isVendorCat(v.cat) ? v.cat : 'etc',
+      name: cleanText(v.name, 30),
+      phone: cleanText(v.phone, 24),
+      memo: cleanText(v.memo, 60)
+    };
+  }
+  function loadVendors() {
+    vendors = [];
+    var raw = parseJSON(sGet('vendors'));
+    if (!raw || Object.prototype.toString.call(raw) !== '[object Array]') return;
+    for (var i = 0; i < raw.length; i++) {
+      var v = normVendor(raw[i]);
+      if (!v.name) continue;
+      if (!v.id) v.id = 'v' + i + randId('');
+      vendors.push(v);
+    }
+  }
+  function saveVendors() {
+    if (!sSet('vendors', JSON.stringify(vendors))) { toast('업체 목록을 저장하지 못했어요'); return false; }
+    return true;
+  }
+  function findVendor(id) { for (var i = 0; i < vendors.length; i++) { if (vendors[i].id === id) return vendors[i]; } return null; }
+  function vendorCard(v) {
+    var tel = telHref(v.phone);
+    var metaKids = [];
+    if (v.phone) metaKids.push(h('span', { class: 'v-phone', text: v.phone }));
+    if (v.memo) metaKids.push(h('span', { class: 'v-memo', text: v.memo }));
+    var acts = [];
+    if (tel) acts.push(h('a', { class: 'btn ghost sm v-call', href: tel, 'aria-label': v.name + '에 전화' }, ['전화']));
+    else acts.push(h('span', { class: 'btn ghost sm v-call off', 'aria-disabled': 'true' }, ['번호 없음']));
+    acts.push(h('button', { type: 'button', class: 'btn ghost sm', 'data-vedit': v.id, 'aria-label': v.name + ' 수정' }, ['수정']));
+    acts.push(h('button', { type: 'button', class: 'btn ghost sm', 'data-vdel': v.id, 'aria-label': v.name + ' 삭제' }, ['삭제']));
+    var kids = [
+      h('div', { class: 'v-top' }, [h('span', { class: 'ab vcat', text: vcatLabel(v.cat) }), h('b', { class: 'v-name', text: v.name })])
+    ];
+    if (metaKids.length) kids.push(h('div', { class: 'v-meta' }, metaKids));
+    kids.push(h('div', { class: 'v-acts' }, acts));
+    return h('div', { class: 'vcard', 'data-vendor': v.id }, kids);
+  }
+  function renderVendors() {
+    var box = $('vendor-list');
+    clear(box);
+    var n = vendors.length;
+    $('vendor-count').textContent = n ? n + '곳' : '';
+    $('vendor-empty').hidden = n > 0;
+    box.hidden = n === 0;
+    for (var i = 0; i < n; i++) box.appendChild(vendorCard(vendors[i]));
+  }
+  function openVendorModal(v) {
+    editingVendorId = v ? v.id : null;
+    $('vendor-modal-title').textContent = v ? '업체 수정' : '업체 추가';
+    $('vf-cat').value = v ? v.cat : 'plumb';
+    $('vf-name').value = v ? v.name : '';
+    $('vf-phone').value = v ? v.phone : '';
+    $('vf-memo').value = v ? v.memo : '';
+    $('vendor-save').textContent = v ? '수정 저장' : '추가';
+    hideErr('vendor-form-err');
+    openOvl($('vendor-modal'));
+  }
+  function submitVendorForm(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var cat = $('vf-cat').value; if (!isVendorCat(cat)) cat = 'etc';
+    var name = cleanText($('vf-name').value, 30);
+    if (!name) { showErr('vendor-form-err', '업체명을 적어 주세요.'); $('vf-name').focus(); return; }
+    var phone = cleanText($('vf-phone').value, 24);
+    if (!telHref(phone)) { showErr('vendor-form-err', '전화번호를 숫자로 적어 주세요.'); $('vf-phone').focus(); return; }
+    var memo = cleanText($('vf-memo').value, 60);
+    var isNew = !(editingVendorId && findVendor(editingVendorId));
+    var v;
+    if (isNew) {
+      v = { id: newId('v', vendors), cat: cat, name: name, phone: phone, memo: memo };
+      vendors.push(v);
+    } else {
+      v = findVendor(editingVendorId);
+      v.cat = cat; v.name = name; v.phone = phone; v.memo = memo;
+    }
+    if (!saveVendors()) { if (isNew) vendors.pop(); return; }
+    closeOvl($('vendor-modal'));
+    toast((isNew ? '업체를 추가했어요' : '업체 정보를 고쳤어요') + ' · ' + name);
+    renderVendors();
+  }
+  function askDeleteVendor(id) {
+    var v = findVendor(id);
+    if (!v) return;
+    openConfirm('업체를 삭제할까요?', '"' + v.name + '" 업체 정보를 지워요. 되돌릴 수 없어요.', '삭제', function () {
+      vendors = vendors.filter(function (x) { return x.id !== id; });
+      saveVendors();
+      toast('업체를 삭제했어요');
+      renderVendors();
     });
   }
 
@@ -3867,6 +4507,7 @@
     renderRent();
     renderUtil();
     renderExpenses();
+    renderVendors();
     renderTax();
   }
 
@@ -3902,6 +4543,7 @@
       else if (act === 'del') askDeleteUnit(id);
       else if (act === 'inc') openIncModal(findUnit(id));
       else if (act === 'rc') openRcModal(id);
+      else if (act === 'mo') openMoModal(id);
     });
     $('due-list').addEventListener('click', function (ev) {
       var t = closestWith(ev.target, 'data-act');
@@ -4060,6 +4702,8 @@
     $('rent-list').addEventListener('click', function (ev) {
       var v = closestWith(ev.target, 'data-vatid');
       if (v) { toggleVat(v.getAttribute('data-vatid')); return; }
+      var cp = closestWith(ev.target, 'data-copy');
+      if (cp) { copyRentSms(cp.getAttribute('data-copy')); return; }
       var b = closestWith(ev.target, 'data-id');
       if (b) togglePay(b.getAttribute('data-id'));
     });
@@ -4091,6 +4735,8 @@
     $('exp-add').addEventListener('click', function () { openExpModal(null); });
     $('exp-empty-add').addEventListener('click', function () { openExpModal(null); });
     $('exp-list').addEventListener('click', function (ev) {
+      var ph = closestWith(ev.target, 'data-photo');
+      if (ph) { openPhotoModal(ph.getAttribute('data-photo')); return; }
       var d = closestWith(ev.target, 'data-del');
       if (d) { askDeleteExp(d.getAttribute('data-del')); return; }
       var e = closestWith(ev.target, 'data-edit');
@@ -4100,6 +4746,37 @@
     $('exp-cancel').addEventListener('click', function () { closeOvl($('exp-modal')); });
     $('exp-modal-close').addEventListener('click', function () { closeOvl($('exp-modal')); });
     $('exp-modal').addEventListener('click', function (ev) { if (ev.target === this) closeOvl(this); });
+    $('ef-photo').addEventListener('change', onExpPhotoPick);
+    $('ef-photo-remove').addEventListener('click', onExpPhotoRemove);
+    $('photo-modal-close').addEventListener('click', closePhotoModal);
+    $('photo-close').addEventListener('click', closePhotoModal);
+    $('photo-modal').addEventListener('click', function (ev) { if (ev.target === this) closePhotoModal(); });
+    $('photo-del').addEventListener('click', askDeletePhoto);
+
+    /* 단골 업체 */
+    $('vendor-add').addEventListener('click', function () { openVendorModal(null); });
+    $('vendor-list').addEventListener('click', function (ev) {
+      var ed = closestWith(ev.target, 'data-vedit');
+      if (ed) { openVendorModal(findVendor(ed.getAttribute('data-vedit'))); return; }
+      var dl = closestWith(ev.target, 'data-vdel');
+      if (dl) { askDeleteVendor(dl.getAttribute('data-vdel')); return; }
+    });
+    $('vendor-form').addEventListener('submit', submitVendorForm);
+    $('vendor-cancel').addEventListener('click', function () { closeOvl($('vendor-modal')); });
+    $('vendor-modal-close').addEventListener('click', function () { closeOvl($('vendor-modal')); });
+    $('vendor-modal').addEventListener('click', function (ev) { if (ev.target === this) closeOvl(this); });
+
+    /* 퇴거 정산 */
+    $('mo-modal-close').addEventListener('click', closeMoModal);
+    $('mo-close').addEventListener('click', closeMoModal);
+    $('mo-modal').addEventListener('click', function (ev) { if (ev.target === this) closeMoModal(); });
+    $('mo-list').addEventListener('click', function (ev) {
+      var t = closestWith(ev.target, 'data-mo');
+      if (t) toggleMoCheck(t.getAttribute('data-mo'));
+    });
+    attachCommaInput($('mo-unpaid'), function (d) { onMoAmount('unpaid', d); });
+    attachCommaInput($('mo-restore'), function (d) { onMoAmount('restore', d); });
+    attachCommaInput($('mo-long'), function (d) { onMoAmount('longRepair', d); });
     attachCommaInput($('ef-amount'), function () { updateSpendHint(); });
     $('ef-spend-rev').addEventListener('click', function () { setSpendSel('rev'); });
     $('ef-spend-cap').addEventListener('click', function () { setSpendSel('cap'); });
@@ -4136,7 +4813,10 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
       if (!$('confirm-modal').hidden) closeConfirm();
+      else if (!$('photo-modal').hidden) closePhotoModal();
       else if (!$('bld-modal').hidden) closeOvl($('bld-modal'));
+      else if (!$('vendor-modal').hidden) closeOvl($('vendor-modal'));
+      else if (!$('mo-modal').hidden) closeMoModal();
       else if (!$('rc-modal').hidden) closeOvl($('rc-modal'));
       else if (!$('inc-modal').hidden) closeOvl($('inc-modal'));
       else if (!$('exp-modal').hidden) closeOvl($('exp-modal'));
@@ -4147,6 +4827,7 @@
   /* ---------------- 시작 ---------------- */
   function init() {
     loadAll();
+    loadVendors();
     bindEvents();
     setKindSel('house');
     setVatSel('sep');
