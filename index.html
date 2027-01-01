@@ -548,6 +548,7 @@
   .ck-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
   .ck-name.done { color: var(--quiet); text-decoration: line-through; }
   .ck-note { font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .ck-tip { font-size: 13px; font-weight: 700; color: var(--blue); line-height: 1.45; margin-top: 2px; }
 
   /* ---------- 모달 ---------- */
   .ovl {
@@ -1897,7 +1898,7 @@
     { id: 'damage', name: '원상복구/파손 확인', note: '청소·도배·파손 견적을 확인해 공제액에 적어요' },
     { id: 'key', name: '열쇠/카드키 회수', note: '예비 열쇠까지 모두 돌려받았는지 확인해요' },
     { id: 'lock', name: '도어록 비밀번호 변경', note: '퇴거 당일 새 비밀번호로 바꿔요' },
-    { id: 'leave', name: '전입세대 퇴거 확인', note: '전입세대 열람으로 세입자가 전출했는지 확인해요' }
+    { id: 'leave', name: '전입세대 퇴거 확인', note: '전입세대 열람으로 세입자가 전출했는지 확인해요', tip: '새 집 전입신고 완료 캡처를 받거나, 동사무소(행정복지센터) 방문 확인 (정부24 불가)' }
   ];
   var PHOTO_MAX_SIDE = 800;
   var PHOTO_QUALITY = 0.6;
@@ -3517,7 +3518,9 @@
         var ck = h('span', { class: 'ckbox' + (done ? ' on' : '') }, [icon(done ? 'check' : 'circle')]);
         var nameEl = h('span', { class: 'ck-name' + (done ? ' done' : ''), text: it.name });
         var noteEl = h('span', { class: 'ck-note', text: it.note });
-        var kids = [ck, h('span', { class: 'ck-l' }, [nameEl, noteEl])];
+        var col = [nameEl, noteEl];
+        if (it.tip) col.push(h('span', { class: 'ck-tip', 'data-tip': it.id, text: it.tip }));
+        var kids = [ck, h('span', { class: 'ck-l' }, col)];
         if (done) kids.push(h('span', { class: 'dday green', text: '완료 ' + fmtDot(done) }));
         box.appendChild(h('button', {
           type: 'button', class: 'ckrow', 'data-mo': it.id,
