@@ -293,6 +293,17 @@
   .empty-t { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
   .empty-s { margin: 0 0 8px; font-size: 14.5px; color: var(--quiet); line-height: 1.55; }
   .empty .btn { margin-top: 4px; min-width: 180px; }
+  .empty-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px; }
+  .empty-acts .btn { margin-top: 0; min-width: 0; flex: 1 1 130px; padding: 6px 10px; line-height: 1.25; white-space: normal; }
+
+  /* ---------- 예시 데이터 안내 줄 ---------- */
+  .samplebar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+    padding: 8px 10px 8px 14px; border-radius: 16px;
+    background: var(--amber-bg); color: var(--amber);
+  }
+  .samplebar-t { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+  .samplebar .btn { flex: 0 0 auto; background: var(--card); color: var(--text); }
   .empty-box { text-align: center; padding: 14px 0 4px; }
   .empty-box .empty-t { font-size: 16px; margin: 0; }
   .empty-box .empty-s { font-size: 14px; margin: 4px 0 0; }
@@ -777,6 +788,11 @@
     <p>호실·수납·5% 증액 계산·경비·세금 일정을 한 곳에</p>
   </header>
 
+  <div class="samplebar" id="sample-bar" hidden>
+    <span class="samplebar-t">예시 데이터로 둘러보는 중이에요</span>
+    <button type="button" class="btn ghost sm" id="sample-clear">비우고 직접 쓰기</button>
+  </div>
+
   <div class="bldrow" id="bld-row" role="group" aria-label="건물 선택"></div>
 
   <nav class="tabs" role="tablist" aria-label="수첩 구분">
@@ -822,7 +838,10 @@
       <section class="card empty" id="unit-empty" hidden>
         <p class="empty-t">아직 등록한 호실이 없어요</p>
         <p class="empty-s">‘호실 추가’를 눌러 101호부터 하나씩 적어 보세요.<br>보증금·월세·관리비·만기일을 넣으면 합계와 D-day가 저절로 계산돼요.</p>
-        <button type="button" class="btn key" id="unit-empty-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>호실 추가</button>
+        <div class="empty-acts">
+          <button type="button" class="btn key" id="unit-empty-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>호실 추가</button>
+          <button type="button" class="btn ghost" id="unit-empty-sample">예시 데이터로 먼저 보기</button>
+        </div>
       </section>
 
       <p class="foot-note" id="unit-hint">호수 옆 배지를 누르면 <b>미확인 → 선불 → 후불</b> 순서로 바뀌어요. 만기 배지를 누르면 <b>재계약 준비</b>가 열려요. 세입자 이름·연락처가 비어 있는 호실은 <b>공실</b>로 표시되고, <b>공실 홍보</b>로 부동산·직거래용 매물 문구를 만들 수 있어요.</p>
@@ -4952,6 +4971,136 @@
   }
   function closeConfirm() { closeOvl($('confirm-modal')); confirmAction = null; }
 
+  /* ---------------- 예시 데이터로 먼저 보기 ---------------- */
+  var SAMPLE_FLAG = 'sample_mode';
+  var SAMPLE_PERIOD = { y: 2026, m: 12 };
+  var SAMPLE_DATA = {
+    "bld:b1": "{\"id\":\"b1\",\"name\":\"1동 (다가구주택)\",\"ownerName\":\"집주인\",\"ownerPhone\":\"\",\"insName\":\"OO화재 건물화재보험\",\"insEnd\":\"2027-02-20\",\"insFee\":360000,\"insCycle\":\"year\",\"insPhone\":\"\",\"insMemo\":\"임대인배상책임 특약\"}",
+    "bld:b2": "{\"id\":\"b2\",\"name\":\"2동 (상가주택)\"}",
+    "unit:u101": "{\"id\":\"u101\",\"name\":\"101호\",\"deposit\":50000000,\"rent\":1750000,\"fee\":80000,\"due\":25,\"end\":\"2027-03-31\",\"pt\":\"post\",\"memo\":\"주차 1대 포함\",\"bld\":\"b1\",\"kind\":\"house\",\"reg\":false,\"vat\":\"sep\",\"incAt\":\"2026-04-01\",\"incRate\":4.8,\"tenantName\":\"김OO\",\"tenantPhone\":\"\",\"agentName\":\"한빛공인중개사\",\"agentPhone\":\"\",\"brokerFee\":360000,\"brokerReceipt\":\"cash\",\"marketRent\":1650000}",
+    "unit:u102": "{\"id\":\"u102\",\"name\":\"102호\",\"deposit\":30000000,\"rent\":1050000,\"fee\":70000,\"due\":25,\"end\":\"2027-02-28\",\"pt\":\"pre\",\"memo\":\"관리비에 인터넷 포함\",\"bld\":\"b1\",\"kind\":\"house\",\"reg\":false,\"vat\":\"sep\",\"incAt\":\"\",\"incRate\":null,\"marketRent\":1050000}",
+    "unit:u201": "{\"id\":\"u201\",\"name\":\"201호\",\"deposit\":20000000,\"rent\":950000,\"fee\":60000,\"due\":30,\"end\":\"2027-08-31\",\"pt\":\"post\",\"memo\":\"등록임대 · 도배 완료\",\"bld\":\"b1\",\"kind\":\"house\",\"reg\":true,\"vat\":\"sep\",\"incAt\":\"\",\"incRate\":null,\"tenantName\":\"이OO\",\"hugOrg\":\"HUG\",\"hugEnd\":\"2027-02-15\",\"hugFee\":240000,\"hugMemo\":\"\",\"contractAt\":\"2026-12-01\",\"reportDoneDate\":\"\"}",
+    "unit:u202": "{\"id\":\"u202\",\"name\":\"202호\",\"deposit\":10000000,\"rent\":680000,\"fee\":50000,\"due\":1,\"end\":\"2027-05-31\",\"pt\":\"pre\",\"memo\":\"재계약 상담 예정\",\"bld\":\"b1\",\"kind\":\"house\",\"reg\":false,\"vat\":\"sep\",\"incAt\":\"\",\"incRate\":null}",
+    "dep:u202": "{\"first\":{\"amount\":2000000,\"date\":\"2026-12-20\",\"paid\":true,\"memo\":\"가계약금 입금 확인\"},\"second\":{\"amount\":3000000,\"date\":\"2027-01-15\",\"paid\":false,\"memo\":\"1월 본계약 예정\"},\"mid\":{\"amount\":0,\"date\":\"\",\"paid\":false,\"memo\":\"\"},\"final\":{\"amount\":5000000,\"date\":\"2027-02-20\",\"paid\":false,\"memo\":\"2월 입주·잔금 예정\"}}",
+    "unit:u301": "{\"id\":\"u301\",\"name\":\"1층 상가\",\"deposit\":20000000,\"rent\":1400000,\"fee\":0,\"due\":5,\"end\":\"2027-06-30\",\"pt\":\"post\",\"memo\":\"부가세 별도 계약\",\"bld\":\"b2\",\"kind\":\"shop\",\"reg\":false,\"vat\":\"sep\",\"incAt\":\"\",\"incRate\":null}",
+    "unit:u302": "{\"id\":\"u302\",\"name\":\"2층 주택\",\"deposit\":10000000,\"rent\":620000,\"fee\":50000,\"due\":25,\"end\":\"2027-04-30\",\"pt\":\"post\",\"memo\":\"\",\"bld\":\"b2\",\"kind\":\"house\",\"reg\":false,\"vat\":\"sep\",\"incAt\":\"\",\"incRate\":null}",
+    "inc:u101": "{\"at\":\"2026-04-01\",\"kind\":\"house\",\"rate\":4.8,\"from\":{\"d\":50000000,\"r\":1670000},\"to\":{\"d\":50000000,\"r\":1750000}}",
+    "pay:2026-11:u101": "paid",
+    "pay:2026-11:u102": "paid",
+    "pay:2026-11:u201": "paid",
+    "pay:2026-11:u202": "paid",
+    "pay:2026-11:u301": "paid",
+    "pay:2026-11:u302": "paid",
+    "pay:2026-12:u101": "paid",
+    "pay:2026-12:u102": "paid",
+    "pay:2026-12:u201": "paid",
+    "pay:2026-12:u202": "unpaid",
+    "pay:2026-12:u301": "paid",
+    "pay:2026-12:u302": "paid",
+    "vat:2026-11:u301": "sent",
+    "vat:2026-12:u301": "sent",
+    "util:total": "480000",
+    "util:mode": "people",
+    "util:people:u101": "2",
+    "util:people:u102": "1",
+    "util:people:u201": "2",
+    "util:people:u202": "1",
+    "util:people:u301": "0",
+    "util:people:u302": "1",
+    "chk:u101:notice": "2026-10-12",
+    "chk:u101:contract": "2026-10-12",
+    "chk:u202:notice": "2026-11-03",
+    "exp:e1": "{\"id\":\"e1\",\"date\":\"2026-03-12\",\"cat\":\"repair\",\"unit\":\"101호\",\"text\":\"보일러 분배기 교체\",\"amount\":420000,\"receipt\":\"taxinv\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e2": "{\"id\":\"e2\",\"date\":\"2026-04-03\",\"cat\":\"clean\",\"unit\":\"\",\"text\":\"계단·복도 청소 용역\",\"amount\":180000,\"receipt\":\"taxinv\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e3": "{\"id\":\"e3\",\"date\":\"2026-05-20\",\"cat\":\"repair\",\"unit\":\"201호\",\"text\":\"화장실 수전 교체\",\"amount\":95000,\"receipt\":\"card\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e4": "{\"id\":\"e4\",\"date\":\"2026-06-11\",\"cat\":\"tax\",\"unit\":\"\",\"text\":\"건물 화재보험 갱신\",\"amount\":360000,\"receipt\":\"taxinv\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e5": "{\"id\":\"e5\",\"date\":\"2026-07-08\",\"cat\":\"etc\",\"unit\":\"\",\"text\":\"소화기 2개 교체\",\"amount\":44000,\"receipt\":\"cash\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e6": "{\"id\":\"e6\",\"date\":\"2026-08-19\",\"cat\":\"repair\",\"unit\":\"102호\",\"text\":\"에어컨 실외기 점검\",\"amount\":150000,\"receipt\":\"card\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e7": "{\"id\":\"e7\",\"date\":\"2026-09-14\",\"cat\":\"clean\",\"unit\":\"\",\"text\":\"현관 방충망 교체\",\"amount\":38000,\"receipt\":\"unknown\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e8": "{\"id\":\"e8\",\"date\":\"2026-10-22\",\"cat\":\"tax\",\"unit\":\"\",\"text\":\"재산세 납부\",\"amount\":540000,\"receipt\":\"unknown\",\"spend\":\"rev\",\"bld\":\"b1\"}",
+    "exp:e9": "{\"id\":\"e9\",\"date\":\"2026-11-06\",\"cat\":\"repair\",\"unit\":\"1층 상가\",\"text\":\"상가 간판 교체\",\"amount\":7200000,\"receipt\":\"taxinv\",\"spend\":\"cap\",\"bld\":\"b2\"}",
+    "exp:e10": "{\"id\":\"e10\",\"date\":\"2026-11-20\",\"cat\":\"repair\",\"unit\":\"\",\"text\":\"보일러 전체 교체 공사\",\"amount\":6500000,\"receipt\":\"taxinv\",\"spend\":\"cap\",\"bld\":\"b1\"}",
+    "taxchk:2026:vat2": "2026-01-23",
+    "taxchk:2026:biz": "2026-02-09",
+    "taxchk:2026:income": "2026-05-28"
+  };
+
+  var DATA_PREFIXES = ['bld:', 'unit:', 'exp:', 'dep:', 'pay:', 'vat:', 'util:', 'inc:', 'chk:', 'taxchk:', 'promo:', 'moveout:', 'exp_photo:'];
+  function isAppDataKey(k) {
+    if (!k || k === SAMPLE_FLAG) return false;
+    if (k === 'vendors') return true;
+    for (var i = 0; i < DATA_PREFIXES.length; i++) { if (k.indexOf(DATA_PREFIXES[i]) === 0) return true; }
+    return false;
+  }
+  function hasLedgerData() {
+    var keys = sKeys();
+    for (var i = 0; i < keys.length; i++) { if (isAppDataKey(keys[i])) return true; }
+    return false;
+  }
+  function isSampleMode() { return sGet(SAMPLE_FLAG) === '1'; }
+  function updateSampleBar() { $('sample-bar').hidden = !isSampleMode(); }
+  function setSamplePeriod() {
+    rentYM = { y: SAMPLE_PERIOD.y, m: SAMPLE_PERIOD.m };
+    expYear = SAMPLE_PERIOD.y;
+    taxYear = SAMPLE_PERIOD.y;
+    curBld = '';
+    ssSet('ll-bld', '');
+  }
+  function resetPeriod() {
+    var t = new Date();
+    rentYM = { y: t.getFullYear(), m: t.getMonth() + 1 };
+    expYear = t.getFullYear();
+    taxYear = t.getFullYear();
+    curBld = '';
+    ssSet('ll-bld', '');
+  }
+  function loadSample() {
+    if (hasLedgerData()) {
+      toast('이미 적어 둔 기록이 있어서 예시를 넣지 않았어요');
+      return;
+    }
+    var added = [];
+    var ok = true;
+    for (var k in SAMPLE_DATA) {
+      if (!Object.prototype.hasOwnProperty.call(SAMPLE_DATA, k)) continue;
+      if (sSet(k, SAMPLE_DATA[k])) added.push(k);
+      else { ok = false; break; }
+    }
+    if (ok && sSet(SAMPLE_FLAG, '1')) added.push(SAMPLE_FLAG);
+    else ok = false;
+    if (!ok) {
+      for (var i = 0; i < added.length; i++) sDel(added[i]);
+      toast('예시 데이터를 저장하지 못했어요. 잠시 뒤 다시 해 주세요.');
+      return;
+    }
+    setSamplePeriod();
+    loadAll();
+    loadVendors();
+    updateSampleBar();
+    renderAll();
+    setTab('units', false);
+    toast('예시 데이터를 채웠어요. 눌러 보면서 둘러보세요.');
+  }
+  function clearLedger() {
+    var keys = sKeys();
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === SAMPLE_FLAG || isAppDataKey(keys[i])) sDel(keys[i]);
+    }
+    ssSet('ll-bld', '');
+    ssSet('ll-rate', '');
+    ssSet('ll-tab', 'units');
+    resetPeriod();
+    loadAll();
+    loadVendors();
+    updateSampleBar();
+    renderAll();
+    setTab('units', false);
+    toast('예시 데이터를 비웠어요. 이제 직접 적어 보세요.');
+  }
+  function askClearSample() {
+    openConfirm('예시 데이터를 비울까요?', '예시로 채워 둔 건물·호실·수납·경비 기록과 그동안 적어 넣은 내용이 모두 지워지고 빈 수첩으로 돌아가요. 되돌릴 수 없어요.', '비우기', clearLedger);
+  }
+
   /* ---------------- 전체 다시 그리기 ---------------- */
   function renderAll() {
     renderBldChips();
@@ -4985,6 +5134,8 @@
     /* 호실 탭 */
     $('add-unit').addEventListener('click', function () { openUnitModal(null); });
     $('unit-empty-add').addEventListener('click', function () { openUnitModal(null); });
+    $('unit-empty-sample').addEventListener('click', loadSample);
+    $('sample-clear').addEventListener('click', askClearSample);
     $('unit-list').addEventListener('click', function (ev) {
       var t = closestWith(ev.target, 'data-act');
       if (!t) return;
@@ -5303,12 +5454,14 @@
 
   /* ---------------- 시작 ---------------- */
   function init() {
+    if (isSampleMode()) setSamplePeriod();
     loadAll();
     loadVendors();
     bindEvents();
     setKindSel('house');
     setVatSel('sep');
     setSpendSel('rev');
+    updateSampleBar();
     renderAll();
     var savedTab = ssGet('ll-tab');
     setTab(TAB_NAMES.indexOf(savedTab) >= 0 ? savedTab : 'units', true);
