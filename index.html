@@ -719,7 +719,6 @@
   .mo-row.mo-total b { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
   .mo-row.mo-total b.mo-neg { color: var(--red); }
   .mo-note { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
-  .mo-longf { margin-top: 10px; }
   .sheet-foot.one { grid-template-columns: 1fr; }
 
   /* ---------- 공실 홍보 ---------- */
@@ -1627,15 +1626,10 @@
         <span class="inwrap"><input id="mo-restore" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="inunit">원</span></span>
       </label>
     </div>
-    <label class="fld mo-longf">
-      <span class="fl">장기수선충당금 <span class="fl-s">세입자에게 돌려줄 적립금</span></span>
-      <span class="inwrap"><input id="mo-long" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="inunit">원</span></span>
-    </label>
     <section class="mo-res" aria-live="polite">
       <div class="mo-row"><span>총 보증금</span><b id="mo-dep">0원</b></div>
       <div class="mo-row"><span>− 미납 월세·관리비</span><b id="mo-r-unpaid">0원</b></div>
       <div class="mo-row"><span>− 원상복구 공제액</span><b id="mo-r-restore">0원</b></div>
-      <div class="mo-row"><span>+ 장기수선충당금</span><b id="mo-r-long">0원</b></div>
       <div class="mo-row mo-total"><span>돌려줄 금액</span><b id="mo-result">0원</b></div>
       <p class="mo-note" id="mo-note"></p>
     </section>
@@ -1900,7 +1894,6 @@
   ];
   var MO_ITEMS = [
     { id: 'bill', name: '공과금 최종 정산(전기·가스·수도)', note: '마지막 검침일까지 정산하고 영수증을 받아 두세요' },
-    { id: 'reserve', name: '장기수선충당금 정산', note: '세입자가 낸 적립금은 돌려주고, 돌려줄 금액에 더해요' },
     { id: 'damage', name: '원상복구/파손 확인', note: '청소·도배·파손 견적을 확인해 공제액에 적어요' },
     { id: 'key', name: '열쇠/카드키 회수', note: '예비 열쇠까지 모두 돌려받았는지 확인해요' },
     { id: 'lock', name: '도어록 비밀번호 변경', note: '퇴거 당일 새 비밀번호로 바꿔요' },
@@ -2348,7 +2341,7 @@
     if (hb) out.push(hb);
     var mov = loadMoveout(u.id);
     var mdn = moDoneCount(mov);
-    if (mdn > 0 || mov.unpaid > 0 || mov.restore > 0 || mov.longRepair > 0) {
+    if (mdn > 0 || mov.unpaid > 0 || mov.restore > 0) {
       out.push(h('span', { class: 'ab mo', text: '퇴거 정산 ' + mdn + '/' + MO_ITEMS.length }));
     }
     var mk = marketInfo(u);
@@ -3478,7 +3471,7 @@
 
   /* ---------------- 퇴거 정산 ---------------- */
   function moKey(unitId) { return 'moveout:' + unitId; }
-  function emptyMoveout() { return { checks: {}, unpaid: 0, restore: 0, longRepair: 0 }; }
+  function emptyMoveout() { return { checks: {}, unpaid: 0, restore: 0 }; }
   function moAmount(v) {
     if (typeof v === 'number') return (isFinite(v) && v > 0) ? Math.round(v) : 0;
     var s = String(v == null ? '' : v).trim();
@@ -3495,7 +3488,6 @@
     }
     out.unpaid = moAmount(m.unpaid);
     out.restore = moAmount(m.restore);
-    out.longRepair = moAmount(m.longRepair);
     return out;
   }
   function loadMoveout(unitId) { return normMoveout(parseJSON(sGet(moKey(unitId)))); }
@@ -3508,8 +3500,7 @@
     var dep = toAmount(u ? u.deposit : 0);
     var unpaid = toAmount(m ? m.unpaid : 0);
     var restore = toAmount(m ? m.restore : 0);
-    var longRepair = toAmount(m ? m.longRepair : 0);
-    return { dep: dep, unpaid: unpaid, restore: restore, longRepair: longRepair, result: dep - unpaid - restore + longRepair };
+    return { dep: dep, unpaid: unpaid, restore: restore, result: dep - unpaid - restore };
   }
   function saveMoveout() {
     if (!moUnitId || !moCur) return;
@@ -3544,13 +3535,12 @@
     $('mo-dep').textContent = won(c.dep);
     $('mo-r-unpaid').textContent = won(c.unpaid);
     $('mo-r-restore').textContent = won(c.restore);
-    $('mo-r-long').textContent = won(c.longRepair);
     var res = $('mo-result');
     res.textContent = won(c.result);
     res.className = c.result < 0 ? 'mo-neg' : '';
     var note = '';
     if (c.result < 0) note = '돌려줄 금액이 마이너스예요. 부족분 ' + won(-c.result) + '은 세입자에게 더 받아야 해요.';
-    else if (c.unpaid + c.restore + c.longRepair === 0) note = '금액을 적으면 보증금에서 빼고 더해 돌려줄 금액을 바로 계산해요.';
+    else if (c.unpaid + c.restore === 0) note = '금액을 적으면 보증금에서 빼서 돌려줄 금액을 바로 계산해요.';
     $('mo-note').textContent = note;
   }
   function openMoModal(id) {
@@ -3564,7 +3554,6 @@
     $('mo-sub').textContent = sub;
     $('mo-unpaid').value = moCur.unpaid ? comma(moCur.unpaid) : '';
     $('mo-restore').value = moCur.restore ? comma(moCur.restore) : '';
-    $('mo-long').value = moCur.longRepair ? comma(moCur.longRepair) : '';
     renderMoveoutList();
     updateMoCalc();
     openOvl($('mo-modal'));
@@ -5403,7 +5392,6 @@
     });
     attachCommaInput($('mo-unpaid'), function (d) { onMoAmount('unpaid', d); });
     attachCommaInput($('mo-restore'), function (d) { onMoAmount('restore', d); });
-    attachCommaInput($('mo-long'), function (d) { onMoAmount('longRepair', d); });
     attachCommaInput($('ef-amount'), function () { updateSpendHint(); });
     $('ef-spend-rev').addEventListener('click', function () { setSpendSel('rev'); });
     $('ef-spend-cap').addEventListener('click', function () { setSpendSel('cap'); });
