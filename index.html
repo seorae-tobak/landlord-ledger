@@ -755,6 +755,20 @@
   .dialog p { margin: 0; font-size: 15px; color: var(--quiet); line-height: 1.5; }
   .dialog-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
 
+  /* ---------- 친구에게 공유 ---------- */
+  .share-foot {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-top: 4px; padding: 16px; border-radius: 20px; background: var(--card); min-width: 0;
+  }
+  .share-foot-t { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+  .share-foot-s { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .share-url {
+    margin: 2px 0; padding: 10px 12px; border-radius: 12px; background: var(--fill);
+    font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--text);
+    word-break: break-all; -webkit-user-select: text; user-select: text;
+  }
+  .share-foot .btn { width: 100%; }
+
   .toast {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     z-index: 200; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 22px;
@@ -780,6 +794,7 @@
   <symbol id="glyph-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
   <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
   <symbol id="glyph-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -1026,6 +1041,13 @@
       <p class="foot-note" id="tax-note">2026년 12월 기준 일정·세율이에요. 법이 바뀌면 이 수첩의 새 버전에서 반영해요.</p>
     </section>
   </main>
+
+  <footer class="share-foot" aria-labelledby="share-foot-t">
+    <p class="share-foot-t" id="share-foot-t">친구에게 공유</p>
+    <p class="share-foot-s">버튼을 누르면 카톡에 붙여넣을 안내 문구와 주소가 함께 복사돼요.</p>
+    <p class="share-url" id="share-url">https://seorae-tobak.github.io/landlord-ledger/</p>
+    <button type="button" class="btn key" id="share-copy"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>친구에게 공유 (링크 복사)</button>
+  </footer>
 </div>
 
 <!-- 호실 추가·수정 -->
@@ -3823,6 +3845,14 @@
     }
     fallbackCopyText(text, done);
   }
+  var SHARE_URL = 'https://seorae-tobak.github.io/landlord-ledger/';
+  var SHARE_TEXT = "집주인분들 쓰기 편한 무료 '임대인 월세·수리 수첩'이에요.\n앱 설치나 로그인 없이 링크만 누르면 휴대폰에서 바로 쓸 수 있어요!\n" + SHARE_URL;
+  function copyShareLink() {
+    copyText(SHARE_TEXT, function (ok) {
+      if (ok) toast('링크가 복사됐어요! 카톡에 붙여넣으세요');
+      else toast('복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
+    });
+  }
   function copyRentSms(unitId) {
     var u = findUnit(unitId);
     if (!u) return;
@@ -5371,6 +5401,9 @@
       if (d) { askDeletePromoPhoto(parseInt(d.getAttribute('data-promo-del'), 10), false); }
     });
     $('promo-copy').addEventListener('click', copyPromoText);
+
+    /* 친구에게 공유 */
+    $('share-copy').addEventListener('click', copyShareLink);
 
     /* 단골 업체 */
     $('vendor-add').addEventListener('click', function () { openVendorModal(null); });
